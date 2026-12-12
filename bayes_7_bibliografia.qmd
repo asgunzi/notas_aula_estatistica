@@ -1,0 +1,48 @@
+## Bibliografia e links recomendados
+
+Sobre Madison x Hamilton
+
+https://priceonomics.com/how-statistics-solved-a-175-year-old-mystery-about/
+
+
+![](images/image81.jpg)
+
+A teoria que não morreria: como a lei de Bayes decifrou o código enigma, perseguiu submarinos russos e emergiu triunfante de dois séculos de controvérsias
+
+
+![](images/image08.jpg)
+
+The Doomsday Calculation: How an Equation That Predicts the Future Is Transforming Everything We Know about Life and the Universe - William Poundstone
+
+
+![](images/image24.jpg)
+
+O Sinal e o Ruído, por Nate Silver
+
+
+![](images/image39.jpg)
+
+Iludidos pelo acaso: A influência da sorte nos mercados e na vida, por Nassim Nicholas Taleb
+
+
+![](images/image60.jpg)
+
+Estatística: O que é, para que serve, como funciona, por Charles Wheelan
+
+
+![](images/image76.jpg)
+
+A arte da estatística: Como aprender a partir de dados, por David Spiegelhalter
+
+
+![](images/image01.jpg)
+
+Everything Is Predictable: How Bayes' Remarkable Theorem Explains the World, por Tom Chivers
+
+
+![](images/image25.jpg)
+
+Think Bayes: Bayesian Statistics in Python, por Allen B. Downey
+
+https://www.vox.com/the-highlight/2019/6/28/18760585/doomsday-argument-calculation-prediction-j-richard-gott
+

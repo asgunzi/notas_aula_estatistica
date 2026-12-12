@@ -1,0 +1,459 @@
+## Cases e Reflexões Adicionais
+
+Neste tópico, alguns casos ilustrativos e reflexões adicionais. Estes serão mais focados no conceito geral, sem entrar em detalhes matemáticos precisos.
+
+Case: Previsão de queda do Muro de Berlim
+
+Seria possível, nos anos 1960, prever a queda do Muro de Berlim? Foi exatamente o que J. Richard Gott fez. E a mesma fórmula pode ser utilizada para calcular o dia do juízo final!
+
+A previsão da queda do Muro de Berlim foi baseada no Princípio Copernicano, que é a afirmação de que, na ausência de conhecimento em contrário, você deve assumir que não há nada privilegiado ou especial em suas observações.
+
+Nicolau Copérnico, a quem o princípio se refere, foi o astrônomo que defendeu o conceito de que não era o Sol que girava ao redor da Terra, mas o oposto. Daí deriva a ideia de que não há nada de especial nas observações a que temos acesso.
+
+Vejamos seu raciocínio, com um exemplo.  Imagine que você está namorando há dois anos, e quer fazer uma estimativa de quando o relacionamento vai acabar.
+
+Podemos traçar uma linha, de 0% a 100% no tempo, e imaginar que estamos em algum lugar de 25% a 75%, ou seja, cobrindo 50% da linha temporal.
+
+
+![](images/image67.png)
+
+Figura  Entre 25% e 75% da linha do tempo
+
+Se os 2 anos corresponderem a 25% do tempo, a estimativa de 100% será de 8 anos.
+
+
+![](images/image89.png)
+
+Figura  Linha do tempo com 2 anos em 25%
+
+Agora, se os 2 anos estiverem em 75% do total, o 100% correspondem a 2,66 anos.
+
+
+![](images/image16.png)
+
+Figura  Linha do tempo com 2 anos em 75%
+
+Portanto, a estimativa é entre 2,66 e 8 anos – com confiança de 50%. Se quisermos uma confiança maior, digamos 95%, teríamos que cobrir entre 2,5% e 97,5% da linha.
+
+Voltando ao muro.
+
+J. Richard Gott visitou Berlim em 1969; oito anos após a construção do Muro de Berlim. Com base na suposição de que o muro acabaria caindo, ele raciocinou da seguinte forma:
+
+• A vida útil da parede se estende de 1961 até algum tempo indeterminado no futuro.
+
+• Posso dividir esse tempo de vida em dois segmentos; os primeiros 25% e os últimos 75%.
+
+• Aplicando o Princípio Copernicano, concluo que não há nada de especial no tempo presente (1969). Portanto, posso muito bem supor que estou visitando a parede em algum ponto aleatório de sua vida.
+
+• Assim, há 75% de chance de que, em 1969, estejamos em algum lugar dentro dos últimos 75% da vida útil do muro (Equivalentemente, há 75% de chance de que pelo menos 25% da vida útil do muro já tenha passado.)
+
+• Como o muro tem oito anos, isso significa que há 75% de chance de que a vida útil não exceda 8/0,25 = 32 anos. Portanto, concluímos que há 75% de chance de que o muro não exista mais até o ano de 1993.
+
+O Muro de Berlim caiu em 1989.
+
+Podemos utilizar raciocínio semelhante quando não há uma data de validade conhecida para o item em questão, e nem outras informações complementares disponíveis. Por exemplo, se for para estimar o tempo de vida de uma pessoa, sabemos que existe um limite finito – aí não vale o princípio copernicano e não é aconselhável usar a técnica descrita.
+
+Um muro, no sentido de construção civil, pode durar centenas de anos. Já o muro de Berlim não era só um muro, mas sim uma separação física entre o lado capitalista e o comunista da Alemanha, sendo único neste sentido.
+
+A mesma técnica pode ser usada para, entre outros, prever quanto tempo a humanidade vai durar –  é a fórmula do juízo final! Fica como exercício para o aluno, mas basta saber há quanto tempo a humanidade existe e aplicar o conceito.
+
+Um puzzle sobre probabilidades e dragões
+
+A casa Targaryen, em determinada geração, tem N dragões (tomo aqui a liberdade de postular que N é um número finito, porém irrestrito aos livros: pode ser tão grande quanto se queira). Todos os dragões são numerados unicamente de 1 a N.
+
+
+![](images/image42.jpg)
+
+Figura  - Daenarys Targaryen
+
+Você, um visitante, chega aos domínios dos Targaryen e vê um dragão. O número dele é 60.
+
+
+![](images/image80.jpg)
+
+Figura  - Dragão
+
+Pergunta: somente com as informações descritas, qual a melhor estimativa possível para N?
+
+Resposta:
+
+Se o número visto é igual a 60, quer dizer que há pelo menos 60 dragões.  Qualquer número menor do que 60 é impossível.
+
+Por outro lado, um número grande demais, tipo 50 milhões, também é esquisito, porque a chance de ver exatamente 60 seria minúscula.
+
+Uma primeira resposta (mas não a melhor) é a da máxima verossimilhança.
+
+Se N = 60, a probabilidade de encontrar exatamente o dragão 60 é igual a 1/60.
+
+Se N > 60, a probabilidade de encontrar exatamente o dragão 60 é igual a 1/N, que é MENOR do que 1/60. Então, a máxima verossimilhança indica que N = 60 é o melhor valor.
+
+A resposta frequentista tradicional seria essa, N=60.
+
+Porém, é um resultado esquisito. Imagine ao contrário. Eu tenho 60 dragões e vou escolher um. Qual a chance de ser exatamente 60? E de ser menor que 60?
+
+Imagine você escolher um número de 1 a 100. Eu chutaria algo no meio, que minimizasse a distância absoluta entre o chute e o número real. O melhor estimador é exatamente no meio, 50.
+
+Da forma análoga, se eu vi o dragão de número 60, estimaria que 60 está exatamente no meio. O melhor chute por este raciocínio é N = 119, ou seja, 2*N-1.
+
+
+![](images/image06.png)
+
+Figura  - Faixa de valores possíveis
+
+Conclusão:
+
+N = 60 é o estimador que maximiza a verossimilhança.
+
+N = 119 é um estimador não-viesado (not biased). É não-viesado no sentido de dar uma resposta mais próxima à real.
+
+Não acredita?
+
+Façamos um pequeno experimento.
+
+Rode umas 10 vezes o sorteio de um número entre 1 e 60, e veja os resultados. Serão dispersos, mas em torno de 30.
+
+from random import randint
+
+print (randint(1,60))
+
+Print de um dos resultados
+
+
+![](images/image26.png)
+
+Agora rode umas 10 vezes para N = 119, e note como os sorteios serão mais próximos à metade, 60, embora possa haver desvios bem grandes.
+
+print (randint(1,119))
+
+
+![](images/image43.png)
+
+O Efeito Lindy
+
+O Efeito Lindy diz que a expectativa de vida futura de algo é proporcional ao tempo que já existiu. Quanto mais tempo algo tem sido usado, maior a probabilidade de continuar sendo usado ou praticado no futuro. Quanto mais velho, maior a chance de continuar existindo.
+
+O nome surgiu em 1964, no artigo Lindy's Law, do escritor Albert Goldman, em referência ao restaurante Lindy, em Nova York, onde atores e comediantes se reuniam. Goldman observou que quanto mais tempo um artista passava no palco, maiores eram as chances de continuar a ser conhecido e a trabalhar.
+
+Exemplo. Se uma peça de teatro já existe há 5 meses, a melhor estimativa que podemos fazer é que ela dure mais cinco meses.
+
+A fórmula do efeito Lindy recai exatamente na fórmula do juízo final, só que trocando uma faixa por um único número, o do meio.
+
+E também é exatamente o mesmo conceito do puzzle dos dragões acima, só que fazendo a pergunta inversa.
+
+O efeito vale para itens não perecíveis, como livros ou tecnologias – obviamente não vai valer para mim.
+
+Exemplo: Obras como "Diálogos" de Platão têm sido lidas por séculos - e durarão outros séculos.
+
+O café é bebido há milhares de anos, e continuará assim daqui a milhares de anos. Já uma tecnologia como o Air Pod existe somente há alguns poucos anos, e a melhor estimativa é que também vá durar alguns poucos anos até ser substituída. Você vai errar uns anos para mais ou para menos, mas os Diálogos de Platão estarão sendo lidos daqui a mil anos, já o Air Pod estará obsoleto há muito.
+
+Predição de tanques alemães na Segunda Guerra
+
+A contagem de tanques alemães durante a Segunda Guerra Mundial é um exemplo clássico de como a estatística bayesiana pode ser aplicada para resolver problemas práticos, em situação de pouca informação.
+
+Os Aliados queriam estimar a produção de tanques alemães para planejar suas estratégias. Eles tinham acesso a números de série dos tanques capturados ou destruídos, mas não sabiam quantos tanques no total estavam sendo produzidos.
+
+
+![](images/image59.png)
+
+Figura  - Tanque
+
+Os estatísticos usaram uma abordagem bayesiana para estimar o número total de tanques.
+
+Coleta de Dados: Os Aliados coletaram números de série dos tanques capturados. Suponha que os números de série observados sejam .
+
+Modelo de Probabilidade: Assumiram que os números de série eram distribuídos uniformemente entre 1 e N, onde N é o número total de tanques produzidos.
+
+Estimativa Inicial: A estimativa inicial do número total de tanques N pode ser feita usando a fórmula:
+
+Onde  é o maior número de série observado e n é o número de tanques observados. É uma lógica semelhante à fórmula do juízo final vista anteriormente.
+
+Atualização Bayesiana: Usando a estatística bayesiana, os Aliados poderiam atualizar suas estimativas conforme novos dados (novos números de série) fossem coletados. A ideia é ajustar a distribuição de probabilidade de N com base nos dados observados.
+
+Usando esse método, os Aliados conseguiram estimar com bastante precisão a produção de tanques alemães. A estimativa bayesiana se mostrou mais precisa do que outras técnicas disponíveis na época, e por isso mesmo, ficou famosa como uma aplicação do método.
+
+Como enfrentar o bandido de múltiplos braços?
+
+Não, não estamos falando de pistoleiros ou filmes de faroeste, e sim, de estatística!
+
+O Multi-Armed Bandit é um clássico problema em teoria da decisão.
+
+
+![](images/image07.jpg)
+
+Figura 57 - Multi armed bandit problem
+
+O “one-armed bandit” é um caça-níqueis comum, chamado assim porque tem um braço só, e porque é um ladrão de recursos.
+
+
+![](images/image37.png)
+
+Figura  - Bandido de um braço
+
+Você está em um cassino com N caça-níqueis (daí o termo, multi-armed bandit). Cada máquina tem uma probabilidade de recompensa diferente (e desconhecida para você). Seus recursos são finitos. Seu objetivo é maximizar o ganho total ao longo de uma série de jogadas.
+
+
+![](images/image72.png)
+
+Figura  - Bandidos de um braço
+
+Qual a estratégia ótima a adotar?
+
+Este é o clássico dilema entre Explore (exploração, no sentido de descobrir coisas novas) e Exploit (exploração, no sentido de aproveitar ao máximo).
+
+Uma primeira estratégia pode ser distribuir igualmente as fichas em todas as N máquinas.
+
+Uma segunda estratégia pode ser apostar todas as suas fichas em uma das máquinas.
+
+Ambas são ruins, porque na primeira vou deixar de explorar mais as melhores máquinas; na segunda, vou correr um risco enorme de escolher a máquina errada. Numa, ser conservador demais; na outra, ousado demais.
+
+
+![](images/image18.png)
+
+Figura  - Explore x Exploit
+
+As melhores estratégias se baseiam em: 1 – explorar horizontalmente as opções, a fim de coletar informações; 2 – escolher somente as mais promissoras, explorando verticalmente as mesmas.
+
+Há diversas variações possíveis, sobre este conceito básico, sobre quanto e quando aproveitar.
+
+Este problema é legal, porque tem várias aplicações em problemas reais, como testes A/B em marketing, alocação dinâmica de recursos, precificação em corridas de táxi e similares.
+
+É válido até nas nossas vidas. Quando mais jovens, temos tempo de explorar diversas alternativas de colocação. À medida que os anos e décadas vão passando, temos que ir focando nos caminhos mais promissores, dadas nossas habilidades específicas.
+
+A estatística bayesiana é uma abordagem de inferência estatística onde as probabilidades são atualizadas à medida que novas evidências são obtidas. Em vez de tratar as probabilidades como fixas, a estatística bayesiana permite que elas sejam ajustadas com base em dados observados.
+
+No contexto do bandido de múltiplos braços, a estatística bayesiana é usada para atualizar continuamente as estimativas das recompensas esperadas de cada braço com base nas observações feitas até o momento. Há um método baseado em estatística bayesiana, chamado de Amostragem de Thompson.
+
+Cada braço tem uma distribuição de probabilidade associada, que é atualizada conforme novas recompensas são observadas.
+
+Portanto, é assim que podemos encarar o bandido de múltiplos braços.
+
+Como prever um evento que nunca ocorreu?
+
+Um peru é alimentado por 1000 dias.
+
+É de forma irregular, às vezes mais, às vezes menos, mas em geral, o resultado é positivo. Ele está todo feliz, confiante de que vai continuar assim…
+
+Portanto, em termos de dados, temos 1000 dias com ocorrência positiva (o peru alimentado), até o momento. Como um estatístico frequentista faria uma previsão? O p-value de um teste de hipóteses seria muito próximo de zero, afirmando que o peru continuará sendo alimentado.
+
+Até que, no 1001º dia, ele vai para o forno.
+
+Um gráfico do peru seria como o da foto abaixo.
+
+Figura  - O problema do peru
+
+O peru conheceu um Cisne Negro, um evento de alto impacto e baixa probabilidade, termo criado pelo economista e autor Nassim Taleb.
+
+Este tipo de evento não é modelável. Não é recorrente, não há dados históricos.
+
+As ideias de Nassim Taleb incluem tomar medidas de precaução: seguros, planos B, redundâncias, reservas em investimentos seguros e pouco rentáveis.
+
+E como um estatístico bayesiano poderia modelar tal situação? Como ele não confia cegamente apenas nos dados e nas teorias, o bayesiano tem a visão de mundo de que existe um risco não quantificável pela base histórica e invisível aos modelos. Ele poderia mensurar uma probabilidade prior alta de ir para o forno em momento futuro. Com essa atribuição de risco, quem sabe, assim, aproveitasse uma oportunidade de fugir do cativeiro, enquanto o colega frequentista estaria feliz sendo alimentado, dia após dia...
+
+Infelizmente, o mundo está cada vez mais otimizado, e seguros são vistos como desperdício ou falta de agressividade… até o dia em que o Cisne Negro chega. E o peru vai para o forno.
+
+Não seja o peru!
+
+Fisher, cigarros e frequentismo
+
+Já vimos anteriormente que o grande poder da estatística bayesiana é o de combinar informações a priori, que podem até ter fontes externas de conhecimento, com novas evidências. E que ser a priori demais (dogmático demais sem mudar a visão de mundo), ou a posteriori demais, eternamente esperando dados, são erros. Vejamos um exemplo deste segundo erro.
+
+Ronald A. Fisher foi um estatístico britânico que fez contribuições significativas para a estatística e a genética. Ele é conhecido por desenvolver métodos de inferência estatística, incluindo o conceito de máxima verossimilhança. Fisher desenvolveu métodos estatísticos utilizados até hoje.
+
+
+![](images/image52.jpg)
+
+Figura  Ronald Fisher
+
+Fisher era um defensor do frequentismo, uma abordagem da estatística que interpreta a probabilidade como a frequência relativa de um evento em uma série de experimentos repetidos, e forte crítico do bayesianismo.
+
+No entanto, Fisher também é uma figura controversa devido à sua defesa do tabagismo.
+
+Durante a década de 1950, mais e mais evidências científicas apontavam a ligação entre o tabagismo e o câncer de pulmão, Fisher argumentou contra essas conclusões. Ele era consumidor exacerbado de tabaco, e também um consultor da indústria do fumo.
+
+Ele se apoiava fortemente no dogma de que “correlação não implica causalidade”, e que seriam necessários muito mais dados e estudos para chegar a uma conclusão.
+
+Ele acreditava que a correlação observada entre tabagismo e câncer poderia ser explicada por fatores genéticos ou outros vieses, e não necessariamente por uma relação causal direta. Já que a correlação entre ambas era difícil de refutar, ele chegou a fazer o argumento de causalidade inversa: pessoas com tendência a ter câncer de pulmão teriam maior probabilidade de fumar!
+
+Fisher chegou a publicar artigos questionando a validade dos estudos epidemiológicos que associavam o tabagismo ao câncer.
+
+Essa postura de Fisher foi criticada por muitos na comunidade científica, especialmente à medida que mais evidências se acumulavam confirmando os perigos do tabagismo.
+
+Hoje, a ligação entre tabagismo e várias doenças graves é amplamente aceita e bem documentada, e as políticas de controle do tabaco têm sido implementadas globalmente para reduzir o consumo de cigarro e proteger a saúde pública.
+
+George Soros e a Teoria da Reflexidade
+
+Na estatística frequentista, extraio dados do mundo e com isso, encontro as probabilidades ocultas neste. Implicitamente, isto assume que o mundo vai fornecer as informações. dada uma série de consultas a ele. Em nenhum momento é possível mudar o mundo, remodelar à sua forma.
+
+Vejamos uma pessoa que, definitivamente, tem um ponto de vista oposto.
+
+George Soros é um mega investidor húngaro-americano. Ele é um dos homens mais ricos do mundo.
+
+Soros se autointitula um “filósofo fracassado”. O que ele queria mesmo era entender a verdade, mas como não conseguiu, buscou o dinheiro mesmo.
+
+George Soros é de origem húngara. Parte de sua infância ocorreu durante a Segunda Grande Guerra. Depois da guerra, foi para Londres estudar economia, e depois para os EUA, trabalhar com finanças.
+
+Apesar de multi-bilionário hoje, o período pós-guerra foi bastante complicado: “Soros pegou um trabalho de garçom em um restaurante chamado Quaglino's, na área londrina de Mayfair, um lugar no qual aristocratas e astros de cinema jantavam e dançavam a noite toda. Às vezes, quando seu fluxo de dinheiro era quase zero, ele se sustentava comendo restos de profitelores. Anos mais tarde, ele se lembrava de ter inveja de um gato por estar comendo sardinhas, e ele, não.”
+
+Um dos segredos para ele partir do zero e se tornar um dos maiores investidores do mundo é a Teoria da Reflexividade.
+
+
+![](images/image73.jpg)
+
+Figura  George Soros
+
+Sobre a Teoria da Reflexividade, os livros de Soros têm 10 páginas para explicar esta teoria. E mais 200 páginas com outras ideias confusas e opiniões pessoais sobre inúmeros assuntos. Mas o ponto central é a Reflexividade.
+
+A Reflexividade é a ideia de Soros que contrasta com a Teoria do Mercado Eficiente. O mercado eficiente é um conceito em finanças que sugere que os preços das ações refletem todas as informações disponíveis. Qualquer nova informação relevante é rapidamente incorporada nos preços das ações - isso significa que é impossível "superar o mercado" consistentemente através de análise ou previsão, já que os preços já refletem todas as informações conhecidas.
+
+Ideia semelhante é a da Análise Fundamentalista: supostamente há um valor correto para a avaliação de uma empresa.
+
+Já a Reflexividade afirma o oposto, que os preços influenciam o fundamento.
+
+Fundamento -> Preço
+
+Preço -> Fundamento
+
+Vamos dissecar os pontos da Teoria da Reflexividade.
+
+
+![](images/image90.jpg)
+
+Figura  Reflexividade no mundo
+
+O mundo me influencia
+
+É óbvio que o mundo me influencia. Eu tomo as minhas ações, baseado nas informações que o mundo me dá. É assim que agimos, normalmente.
+
+Acontece que nem sempre isso ocorre. O que acontece é que nós temos um modelo mental do mundo, de todas as coisas que acontecem. E, muitas vezes, há algum fato que fura este modelo mental do mundo.
+
+Por exemplo, na minha cabeça ninguém é melhor do que o Neymar no ataque. De repente, surge algum jogador, o Rafinha Jr, desconhecido. Vai ser muito, muito difícil tirar da minha cabeça que o Rafinha Jr é melhor do que o Neymar.
+
+Mas para Soros, a coisa não é assim. Ele é alguém extremamente “dependente do caminho”. Então, mesmo que ele aposte um milhão no Neymar, se o Rafinha Jr for mesmo melhor que Neymar, ele é o primeiro a assumir o prejuízo (stop loss) e mudar a aposta.
+
+Em termos bayesianos, mudar as probabilidades baseado em novas evidências.
+
+
+![](images/image68.jpg)
+
+Figura  Stop Loss
+
+É extremamente difícil fazer o stop loss. Significa reconhecer o erro e recomeçar do zero, mesmo que se tenha perdido um tempo e energia enorme, seja num novo emprego, num empreendimento, numa aposta, num relacionamento. A grande maioria das pessoas continua a insistir no erro.
+
+Eu influencio o mundo
+
+A maioria das pessoas acham que é muito pequena para influenciar o mundo.
+
+Soros diz que as ações podem mudar os fundamentos de uma empresa, e mudando os fundamentos, muda-se o valor dela.
+
+A Reflexividade na prática: George Soros é famoso por seu papel na crise cambial de 1992, conhecida como "Quarta-feira Negra". Ele fez grandes apostas contra a libra esterlina, acreditando que o Reino Unido não conseguiria manter a moeda dentro do Mecanismo Europeu de Taxas de Câmbio (ERM).
+
+Em 16 de setembro de 1992, suas especulações se mostraram corretas, forçando o governo britânico a retirar a libra do ERM e desvalorizá-la. Este movimento resultou em um lucro estimado de 1 bilhão de dólares para Soros e seu fundo Quantum
+
+
+![](images/image17.png)
+
+Figura  - Caricatura de Soros
+
+Equilíbrio?
+
+A maioria de nós não vive a Teoria da Reflexidade. A maioria de nós não aplica o stop loss, quando o mundo diz que estamos errados. E também a maioria de nós não acredita que pode influenciar o mundo.
+
+Soros estudou Economia, e questionava noções como o equilíbrio a longo prazo dos modelos. Quando o mercado ficou em equilíbrio?
+
+Soros diz, no livro “A Alquimia das Finanças”, que o segredo não é fazer previsões corretas, e nem que a teoria dele vai ajudar a fazer previsões. O que ele faz é muita tentativa e erro, incluindo julgamentos objetivos e subjetivos, ficando com a parte que funciona e descartando o que não funciona. O segredo não é fazer precisões certeiras sempre, mas em corrigir rapidamente o rumo.
+
+É um conceito que lembra a Via Negativa, de Nassim Taleb.  A ideia central é que, em vez de tentar melhorar algo adicionando mais elementos, você pode melhorar removendo o que é prejudicial. Podemos não saber exatamente o que é bom, o caminho correto, porém, sabemos o que é ruim, caminhos errados que devem ser eliminados.
+
+Aproveitando a deixa sobre Nassim Taleb, ele, no livro “Fooled by Randomness”, descreve Soros como um homem paradoxal, cheio de atitudes contraditórias.
+
+Uma vez, Soros estava jogando tênis com um amigo, e contou porque achava que haveria uma grande queda na bolsa de Nova Iorque na semana seguinte. Ele citou argumentos detalhados, com muitos raciocínios abstratos que o amigo não conseguiu entender.
+
+Na semana seguinte, a bolsa subiu fortemente.
+
+No outro domingo do tênis, o amigo perguntou se a subida da bolsa o tinha afetado.
+
+Soros respondeu: “Fiz uma grana alta. Estava desconfortável com a posição que tinha assumido. Mudei de ideia”.
+
+Soros é capaz de colocar uma grande verba sob responsabilidade de alguém e na semana seguinte simplesmente abortar a iniciativa e demitir a pessoa. Tomar uma posição extremamente crítica, para depois apoiar veementemente. É a parte da realidade mudar seu julgamento.
+
+Mas não se engane. Soros estuda muito sobre o mundo. Sabia sobre regras. Tinha informações que meros mortais não têm. E sempre formulava teses elaboradas antes de investir.
+
+George Soros, definitivamente, não é um frequentista. Ele não espera os dados do mundo virem, para serem coletados, e daí tomar uma decisão. Muito pelo contrário, são as decisões deles que influenciam o mundo.
+
+“Prefiro ganhar dinheiro a ter razão” - George Soros.
+
+P-Hacking
+
+Testes de Hipóteses, com o seu famoso p-value, são métodos extremamente científicos e embasados estatisticamente para chegar a conclusões robustas, certo? Nem tanto. Há uma prática chamada p-hacking, que significa “hackear o p-value”.
+
+Há um incentivo para que autores publiquem artigos, e para artigos serem publicados, os dados devem ter validade estatística. Para tal, é comum utilizar testes de hipóteses, que, conforme o nome indica, servem para testar o quanto a hipótese é devido a uma coincidência, ao acaso, ou não.
+
+O p-hacking é uma prática questionável em pesquisa científica onde os dados são analisados de várias maneiras até que se encontre um resultado estatisticamente significativo, geralmente um p-valor menor que 0,05.
+
+Se o valor de referência é 0,05, então os pesquisadores podem dar uma “forçada” para que os resultados fiquem dentro deste valor.
+
+Um artigo interessante é o “P-hacking in Top-tier Management Journals”, por Joel A.C. Baum and Philip Bromiley. Eles analisaram dados de revistas de prestígio (Academy of Management Journal, Administrative Science Quarterly)
+
+A curva contínua indica a frequência teórica de p-values, e é tirada do paper citado.
+
+
+![](images/image32.png)
+
+A linha vermelha, valores experimentais coletados, o que indica um viés de seleção: vários valores muito próximos, mas menores, que 0,05; poucos maiores.
+
+
+![](images/image53.png)
+
+Aqui estão algumas formas comuns de p-hacking:
+
+Coletar mais dados: Continuar a coletar dados até que o resultado desejado seja alcançado.
+
+Selecionar variáveis: Testar várias variáveis e só reportar aquelas que mostram significância.
+
+Reanalisar dados: Reanalisar os dados de diferentes maneiras até encontrar um resultado significativo.
+
+Excluir outliers: Remover pontos de dados que não suportam a hipótese.
+
+Formular hipóteses após dados favoráveis: O ideal é ter a hipótese e levantar dados para testar, não o inverso.
+
+O problema com o p-hacking é que ele aumenta a probabilidade de encontrar resultados significativos por acaso, comprometendo a integridade da pesquisa. Para evitar isso, os pesquisadores devem pré-registrar seus estudos e análises, ser transparentes sobre todas as análises realizadas e idealmente publicar até mesmo se não obteve o resultado esperado.
+
+Você trocaria um bode por um carro?
+
+Imagine um programa de auditório, tipo Sílvio Santos, com três portas fechadas. Atrás de uma das portas, um belíssimo automóvel 0 Km, por trás das outras duas, um bode em cada. As três portas estão numeradas, de 1 a 3.
+
+O participante escolhe uma das três portas, digamos, a porta 1. O apresentador, fazendo um suspense enorme, abre uma das duas portas restantes, digamos a porta 2, revelando um bode atrás dela!
+
+A seguir, ele faz uma proposta ao participante: você quer mudar a sua escolha? Desistir da porta 1, escolhida anteriormente e escolher a porta restante, a 3?
+
+
+![](images/image69.png)
+
+Figura 67 - Ilustração do problema de Monty Hall
+
+E aí, o participante deve ou não mudar sua escolha?
+
+Esta questão não é nova. Muito pelo contrário. A mesma questão foi feita em 1990 à Marilyn vos Savant, que tinha seção na revista Parade magazine, onde ela respondia a perguntas diversas. Nota: Marilyn era conhecida como a pessoa que tinha o QI mais alto do mundo!
+
+Após a resposta de Marilyn, este problema ficou conhecido por “Monty Hall Problem”, por conta de um programa de auditório americano, ao estilo dos que temos no Brasil.
+
+Marilyn respondeu que sim, o participante deve trocar de porta. A resposta criou polêmica. Ela recebeu cerca de 10 mil cartas de leitores furiosos, irados com o raciocínio empregado. Inclusive, dessas cartas todas, cerca de mil eram de acadêmicos, criticando veementemente a resposta dada, e exigindo retratação da autora!
+
+Porém, Marilyn estava correta, e outra legião de acadêmicos colocou-se ao seu lado.
+
+Vejamos a seguir dois caminhos: uma justificativa teórica e uma simulação em Python para colocar o tema à prova.
+
+A resposta contraintuitiva é que você sempre deve trocar de porta.
+
+No início, a probabilidade de o carro estar atrás da porta escolhida é de 1/3, enquanto a probabilidade de estar atrás de uma das outras duas portas é de 2/3.
+
+Quando o apresentador abre uma das portas que você não escolheu, mostrando um bode, ele não muda a probabilidade de sua escolha inicial, que permanece em 1/3. No entanto, a probabilidade de o carro estar atrás da outra porta fechada (que você não escolheu inicialmente) agora é de 2/3, pois o apresentador sempre vai abrir uma porta que tem um bode.
+
+Note este ponto: o apresentador sempre vai abrir a porta com o bode, e nunca a com o carro. O apresentador sabe onde o carro está, e obviamente não vai abrir esta porta, para não acabar com a brincadeira.
+
+Portanto, trocar de porta dobra suas chances de ganhar o carro de 1/3 para 2/3.
+
+O problema causou inúmeras controvérsias, por conta do raciocínio: “agora tenho apenas duas portas, então a probabilidade é de 50%”. Entretanto, são apenas duas portas condicionadas ao fato do apresentador, sabendo a configuração das alternativas, ter eliminado uma das portas com o bode.
+
+Este problema ilustra a dificuldade que as pessoas têm em intuir sobre probabilidades em geral. Portanto, técnicas de probabilidade e estatística são uma enorme vantagem competitiva para quem as domina de fato.
+

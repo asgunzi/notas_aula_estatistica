@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>bayes_5_cases_reflexoes – Notas de Aula Estatística</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="quarto-libs/quarto-nav/quarto-nav.js"></script>
+<script src="quarto-libs/quarto-nav/headroom.min.js"></script>
+<script src="quarto-libs/clipboard/clipboard.min.js"></script>
+<script src="quarto-libs/quarto-search/autocomplete.umd.js"></script>
+<script src="quarto-libs/quarto-search/fuse.min.js"></script>
+<script src="quarto-libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./images/pena-infinito-favicon-final.ico" rel="icon">
+<script src="quarto-libs/quarto-html/quarto.js" type="module"></script>
+<script src="quarto-libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="quarto-libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="quarto-libs/quarto-html/popper.min.js"></script>
+<script src="quarto-libs/quarto-html/tippy.umd.min.js"></script>
+<script src="quarto-libs/quarto-html/anchor.min.js"></script>
+<link href="quarto-libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="quarto-libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="quarto-libs/bootstrap/bootstrap.min.js"></script>
+<link href="quarto-libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="quarto-libs/bootstrap/bootstrap-f91926abeaf406b2f33483047840cad3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Notas de Aula Estatística</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./sobre.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bayes_1_introducao.html">Estatística Bayesiana</a></li><li class="breadcrumb-item"><a href="./bayes_5_cases_reflexoes.html">Cases e Reflexões Adicionais</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estatística Bayesiana</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes_1_introducao.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introdução à Estatística Bayesiana</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes_2_revisao_probabilidades.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Revisão de probabilidades</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes_3_probabilidade_condicional.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probabilidade Condicional e Teorema de Bayes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes_4_inferencia_bayesiana.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introdução à Inferência Bayesiana</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes_5_cases_reflexoes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Cases e Reflexões Adicionais</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes_6_conclusoes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conclusões</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bayes_7_bibliografia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliografia e links recomendados</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Inferências causal</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./escadaria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A Escadaria da Causalidade</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./estruturas_causais.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">As relações causais de Pearl</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#cases-e-reflexões-adicionais" id="toc-cases-e-reflexões-adicionais" class="nav-link active" data-scroll-target="#cases-e-reflexões-adicionais">Cases e Reflexões Adicionais</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bayes_1_introducao.html">Estatística Bayesiana</a></li><li class="breadcrumb-item"><a href="./bayes_5_cases_reflexoes.html">Cases e Reflexões Adicionais</a></li></ol></nav></header>
+
+
+
+
+<section id="cases-e-reflexões-adicionais" class="level2">
+<h2 class="anchored" data-anchor-id="cases-e-reflexões-adicionais">Cases e Reflexões Adicionais</h2>
+<p>Neste tópico, alguns casos ilustrativos e reflexões adicionais. Estes serão mais focados no conceito geral, sem entrar em detalhes matemáticos precisos.</p>
+<p>Case: Previsão de queda do Muro de Berlim</p>
+<p>Seria possível, nos anos 1960, prever a queda do Muro de Berlim? Foi exatamente o que J. Richard Gott fez. E a mesma fórmula pode ser utilizada para calcular o dia do juízo final!</p>
+<p>A previsão da queda do Muro de Berlim foi baseada no Princípio Copernicano, que é a afirmação de que, na ausência de conhecimento em contrário, você deve assumir que não há nada privilegiado ou especial em suas observações.</p>
+<p>Nicolau Copérnico, a quem o princípio se refere, foi o astrônomo que defendeu o conceito de que não era o Sol que girava ao redor da Terra, mas o oposto. Daí deriva a ideia de que não há nada de especial nas observações a que temos acesso.</p>
+<p>Vejamos seu raciocínio, com um exemplo. Imagine que você está namorando há dois anos, e quer fazer uma estimativa de quando o relacionamento vai acabar.</p>
+<p>Podemos traçar uma linha, de 0% a 100% no tempo, e imaginar que estamos em algum lugar de 25% a 75%, ou seja, cobrindo 50% da linha temporal.</p>
+<p><img src="images/image67.png" class="img-fluid"></p>
+<p>Figura Entre 25% e 75% da linha do tempo</p>
+<p>Se os 2 anos corresponderem a 25% do tempo, a estimativa de 100% será de 8 anos.</p>
+<p><img src="images/image89.png" class="img-fluid"></p>
+<p>Figura Linha do tempo com 2 anos em 25%</p>
+<p>Agora, se os 2 anos estiverem em 75% do total, o 100% correspondem a 2,66 anos.</p>
+<p><img src="images/image16.png" class="img-fluid"></p>
+<p>Figura Linha do tempo com 2 anos em 75%</p>
+<p>Portanto, a estimativa é entre 2,66 e 8 anos – com confiança de 50%. Se quisermos uma confiança maior, digamos 95%, teríamos que cobrir entre 2,5% e 97,5% da linha.</p>
+<p>Voltando ao muro.</p>
+<p>J. Richard Gott visitou Berlim em 1969; oito anos após a construção do Muro de Berlim. Com base na suposição de que o muro acabaria caindo, ele raciocinou da seguinte forma:</p>
+<p>• A vida útil da parede se estende de 1961 até algum tempo indeterminado no futuro.</p>
+<p>• Posso dividir esse tempo de vida em dois segmentos; os primeiros 25% e os últimos 75%.</p>
+<p>• Aplicando o Princípio Copernicano, concluo que não há nada de especial no tempo presente (1969). Portanto, posso muito bem supor que estou visitando a parede em algum ponto aleatório de sua vida.</p>
+<p>• Assim, há 75% de chance de que, em 1969, estejamos em algum lugar dentro dos últimos 75% da vida útil do muro (Equivalentemente, há 75% de chance de que pelo menos 25% da vida útil do muro já tenha passado.)</p>
+<p>• Como o muro tem oito anos, isso significa que há 75% de chance de que a vida útil não exceda 8/0,25 = 32 anos. Portanto, concluímos que há 75% de chance de que o muro não exista mais até o ano de 1993.</p>
+<p>O Muro de Berlim caiu em 1989.</p>
+<p>Podemos utilizar raciocínio semelhante quando não há uma data de validade conhecida para o item em questão, e nem outras informações complementares disponíveis. Por exemplo, se for para estimar o tempo de vida de uma pessoa, sabemos que existe um limite finito – aí não vale o princípio copernicano e não é aconselhável usar a técnica descrita.</p>
+<p>Um muro, no sentido de construção civil, pode durar centenas de anos. Já o muro de Berlim não era só um muro, mas sim uma separação física entre o lado capitalista e o comunista da Alemanha, sendo único neste sentido.</p>
+<p>A mesma técnica pode ser usada para, entre outros, prever quanto tempo a humanidade vai durar – é a fórmula do juízo final! Fica como exercício para o aluno, mas basta saber há quanto tempo a humanidade existe e aplicar o conceito.</p>
+<p>Um puzzle sobre probabilidades e dragões</p>
+<p>A casa Targaryen, em determinada geração, tem N dragões (tomo aqui a liberdade de postular que N é um número finito, porém irrestrito aos livros: pode ser tão grande quanto se queira). Todos os dragões são numerados unicamente de 1 a N.</p>
+<p><img src="images/image42.jpg" class="img-fluid"></p>
+<p>Figura - Daenarys Targaryen</p>
+<p>Você, um visitante, chega aos domínios dos Targaryen e vê um dragão. O número dele é 60.</p>
+<p><img src="images/image80.jpg" class="img-fluid"></p>
+<p>Figura - Dragão</p>
+<p>Pergunta: somente com as informações descritas, qual a melhor estimativa possível para N?</p>
+<p>Resposta:</p>
+<p>Se o número visto é igual a 60, quer dizer que há pelo menos 60 dragões.&nbsp; Qualquer número menor do que 60 é impossível.</p>
+<p>Por outro lado, um número grande demais, tipo 50 milhões, também é esquisito, porque a chance de ver exatamente 60 seria minúscula.</p>
+<p>Uma primeira resposta (mas não a melhor) é a da máxima verossimilhança.</p>
+<p>Se N = 60, a probabilidade de encontrar exatamente o dragão 60 é igual a 1/60.</p>
+<p>Se N &gt; 60, a probabilidade de encontrar exatamente o dragão 60 é igual a 1/N, que é MENOR do que 1/60. Então, a máxima verossimilhança indica que N = 60 é o melhor valor.</p>
+<p>A resposta frequentista tradicional seria essa, N=60.</p>
+<p>Porém, é um resultado esquisito. Imagine ao contrário. Eu tenho 60 dragões e vou escolher um. Qual a chance de ser exatamente 60? E de ser menor que 60?</p>
+<p>Imagine você escolher um número de 1 a 100. Eu chutaria algo no meio, que minimizasse a distância absoluta entre o chute e o número real. O melhor estimador é exatamente no meio, 50.</p>
+<p>Da forma análoga, se eu vi o dragão de número 60, estimaria que 60 está exatamente no meio. O melhor chute por este raciocínio é N = 119, ou seja, 2*N-1.</p>
+<p><img src="images/image06.png" class="img-fluid"></p>
+<p>Figura - Faixa de valores possíveis</p>
+<p>Conclusão:</p>
+<p>N = 60 é o estimador que maximiza a verossimilhança.</p>
+<p>N = 119 é um estimador não-viesado (not biased). É não-viesado no sentido de dar uma resposta mais próxima à real.</p>
+<p>Não acredita?</p>
+<p>Façamos um pequeno experimento.</p>
+<p>Rode umas 10 vezes o sorteio de um número entre 1 e 60, e veja os resultados. Serão dispersos, mas em torno de 30.</p>
+<p>from random import randint</p>
+<p>print (randint(1,60))</p>
+<p>Print de um dos resultados</p>
+<p><img src="images/image26.png" class="img-fluid"></p>
+<p>Agora rode umas 10 vezes para N = 119, e note como os sorteios serão mais próximos à metade, 60, embora possa haver desvios bem grandes.</p>
+<p>print (randint(1,119))</p>
+<p><img src="images/image43.png" class="img-fluid"></p>
+<p>O Efeito Lindy</p>
+<p>O Efeito Lindy diz que a expectativa de&nbsp;vida futura&nbsp;de algo é proporcional ao&nbsp;tempo que já existiu. Quanto mais tempo algo tem sido usado, maior a probabilidade de continuar sendo usado ou praticado no futuro. Quanto mais velho, maior a chance de continuar existindo.</p>
+<p>O nome surgiu em 1964, no artigo Lindy’s Law, do escritor Albert Goldman, em referência ao restaurante Lindy, em Nova York, onde atores e comediantes se reuniam.&nbsp;Goldman observou que quanto mais tempo um artista passava no palco, maiores eram as chances de continuar a ser conhecido e a trabalhar.</p>
+<p>Exemplo. Se uma peça de teatro já existe há 5 meses, a melhor estimativa que podemos fazer é que ela dure mais cinco meses.</p>
+<p>A fórmula do efeito Lindy recai exatamente na fórmula do juízo final, só que trocando uma faixa por um único número, o do meio.</p>
+<p>E também é exatamente o mesmo conceito do puzzle dos dragões acima, só que fazendo a pergunta inversa.</p>
+<p>O efeito vale para itens não perecíveis, como livros ou tecnologias – obviamente não vai valer para mim.</p>
+<p>Exemplo: Obras como “Diálogos” de Platão têm sido lidas por séculos - e durarão outros séculos.</p>
+<p>O café é bebido há milhares de anos, e continuará assim daqui a milhares de anos. Já uma tecnologia como o Air Pod existe somente há alguns poucos anos, e a melhor estimativa é que também vá durar alguns poucos anos até ser substituída. Você vai errar uns anos para mais ou para menos, mas os Diálogos de Platão estarão sendo lidos daqui a mil anos, já o Air Pod estará obsoleto há muito.</p>
+<p>Predição de tanques alemães na Segunda Guerra</p>
+<p>A contagem de tanques alemães durante a Segunda Guerra Mundial é um exemplo clássico de como a estatística bayesiana pode ser aplicada para resolver problemas práticos, em situação de pouca informação.</p>
+<p>Os Aliados queriam estimar a produção de tanques alemães para planejar suas estratégias. Eles tinham acesso a números de série dos tanques capturados ou destruídos, mas não sabiam quantos tanques no total estavam sendo produzidos.</p>
+<p><img src="images/image59.png" class="img-fluid"></p>
+<p>Figura - Tanque</p>
+<p>Os estatísticos usaram uma abordagem bayesiana para estimar o número total de tanques.</p>
+<p>Coleta de Dados: Os Aliados coletaram números de série dos tanques capturados. Suponha que os números de série observados sejam .</p>
+<p>Modelo de Probabilidade: Assumiram que os números de série eram distribuídos uniformemente entre 1 e N, onde N é o número total de tanques produzidos.</p>
+<p>Estimativa Inicial: A estimativa inicial do número total de tanques N pode ser feita usando a fórmula:</p>
+<p>Onde é o maior número de série observado e n é o número de tanques observados. É uma lógica semelhante à fórmula do juízo final vista anteriormente.</p>
+<p>Atualização Bayesiana: Usando a estatística bayesiana, os Aliados poderiam atualizar suas estimativas conforme novos dados (novos números de série) fossem coletados. A ideia é ajustar a distribuição de probabilidade de N com base nos dados observados.</p>
+<p>Usando esse método, os Aliados conseguiram estimar com bastante precisão a produção de tanques alemães. A estimativa bayesiana se mostrou mais precisa do que outras técnicas disponíveis na época, e por isso mesmo, ficou famosa como uma aplicação do método.</p>
+<p>Como enfrentar o bandido de múltiplos&nbsp;braços?</p>
+<p>Não, não estamos falando de pistoleiros ou filmes de faroeste, e sim, de estatística!</p>
+<p>O Multi-Armed Bandit é um clássico problema em teoria da decisão.</p>
+<p><img src="images/image07.jpg" class="img-fluid"></p>
+<p>Figura 57 - Multi armed bandit problem</p>
+<p>O “one-armed bandit” é um caça-níqueis comum, chamado assim porque tem um braço só, e porque é um ladrão de recursos.</p>
+<p><img src="images/image37.png" class="img-fluid"></p>
+<p>Figura - Bandido de um braço</p>
+<p>Você está em um cassino com N caça-níqueis (daí o termo, multi-armed bandit). Cada máquina tem uma probabilidade de recompensa diferente (e desconhecida para você). Seus recursos são finitos. Seu objetivo é maximizar o ganho total ao longo de uma série de jogadas.</p>
+<p><img src="images/image72.png" class="img-fluid"></p>
+<p>Figura - Bandidos de um braço</p>
+<p>Qual a estratégia ótima a adotar?</p>
+<p>Este é o clássico dilema entre Explore (exploração, no sentido de descobrir coisas novas) e Exploit (exploração, no sentido de aproveitar ao máximo).</p>
+<p>Uma primeira estratégia pode ser distribuir igualmente as fichas em todas as N máquinas.</p>
+<p>Uma segunda estratégia pode ser apostar todas as suas fichas em uma das máquinas.</p>
+<p>Ambas são ruins, porque na primeira vou deixar de explorar mais as melhores máquinas; na segunda, vou correr um risco enorme de escolher a máquina errada. Numa, ser conservador demais; na outra, ousado demais.</p>
+<p><img src="images/image18.png" class="img-fluid"></p>
+<p>Figura - Explore x Exploit</p>
+<p>As melhores estratégias se baseiam em: 1 – explorar horizontalmente as opções, a fim de coletar informações; 2 – escolher somente as mais promissoras, explorando verticalmente as mesmas.</p>
+<p>Há diversas variações possíveis, sobre este conceito básico, sobre quanto e quando aproveitar.</p>
+<p>Este problema é legal, porque tem várias aplicações em problemas reais, como testes A/B em marketing, alocação dinâmica de recursos, precificação em corridas de táxi e similares.</p>
+<p>É válido até nas nossas vidas. Quando mais jovens, temos tempo de explorar diversas alternativas de colocação. À medida que os anos e décadas vão passando, temos que ir focando nos caminhos mais promissores, dadas nossas habilidades específicas.</p>
+<p>A estatística bayesiana é uma abordagem de inferência estatística onde as probabilidades são atualizadas à medida que novas evidências são obtidas. Em vez de tratar as probabilidades como fixas, a estatística bayesiana permite que elas sejam ajustadas com base em dados observados.</p>
+<p>No contexto do bandido de múltiplos braços, a estatística bayesiana é usada para atualizar continuamente as estimativas das recompensas esperadas de cada braço com base nas observações feitas até o momento. Há um método baseado em estatística bayesiana, chamado de Amostragem de Thompson.</p>
+<p>Cada braço tem uma distribuição de probabilidade associada, que é atualizada conforme novas recompensas são observadas.</p>
+<p>Portanto, é assim que podemos encarar o bandido de múltiplos braços.</p>
+<p>Como prever um evento que nunca ocorreu?</p>
+<p>Um peru é alimentado por 1000 dias.</p>
+<p>É de forma irregular, às vezes mais, às vezes menos, mas em geral, o resultado é positivo. Ele está todo feliz, confiante de que vai continuar assim…</p>
+<p>Portanto, em termos de dados, temos 1000 dias com ocorrência positiva (o peru alimentado), até o momento. Como um estatístico frequentista faria uma previsão? O p-value de um teste de hipóteses seria muito próximo de zero, afirmando que o peru continuará sendo alimentado.</p>
+<p>Até que, no 1001º dia, ele vai para o forno.</p>
+<p>Um gráfico do peru seria como o da foto abaixo.</p>
+<p>Figura - O problema do peru</p>
+<p>O peru conheceu um Cisne Negro, um evento de alto impacto e baixa probabilidade, termo criado pelo economista e autor Nassim Taleb.</p>
+<p>Este tipo de evento não é modelável. Não é recorrente, não há dados históricos.</p>
+<p>As ideias de Nassim Taleb incluem tomar medidas de precaução: seguros, planos B, redundâncias, reservas em investimentos seguros e pouco rentáveis.</p>
+<p>E como um estatístico bayesiano poderia modelar tal situação? Como ele não confia cegamente apenas nos dados e nas teorias, o bayesiano tem a visão de mundo de que existe um risco não quantificável pela base histórica e invisível aos modelos. Ele poderia mensurar uma probabilidade prior alta de ir para o forno em momento futuro. Com essa atribuição de risco, quem sabe, assim, aproveitasse uma oportunidade de fugir do cativeiro, enquanto o colega frequentista estaria feliz sendo alimentado, dia após dia…</p>
+<p>Infelizmente, o mundo está cada vez mais otimizado, e seguros são vistos como desperdício ou falta de agressividade… até o dia em que o Cisne Negro chega. E o peru vai para o forno.</p>
+<p>Não seja o peru!</p>
+<p>Fisher, cigarros e frequentismo</p>
+<p>Já vimos anteriormente que o grande poder da estatística bayesiana é o de combinar informações a priori, que podem até ter fontes externas de conhecimento, com novas evidências. E que ser a priori demais (dogmático demais sem mudar a visão de mundo), ou a posteriori demais, eternamente esperando dados, são erros. Vejamos um exemplo deste segundo erro.</p>
+<p>Ronald A. Fisher foi um estatístico britânico que fez contribuições significativas para a estatística e a genética. Ele é conhecido por desenvolver métodos de inferência estatística, incluindo o conceito de máxima verossimilhança. Fisher desenvolveu métodos estatísticos utilizados até hoje.</p>
+<p><img src="images/image52.jpg" class="img-fluid"></p>
+<p>Figura Ronald Fisher</p>
+<p>Fisher era um defensor do frequentismo, uma abordagem da estatística que interpreta a probabilidade como a frequência relativa de um evento em uma série de experimentos repetidos, e forte crítico do bayesianismo.</p>
+<p>No entanto, Fisher também é uma figura controversa devido à sua defesa do tabagismo.</p>
+<p>Durante a década de 1950, mais e mais evidências científicas apontavam a ligação entre o tabagismo e o câncer de pulmão, Fisher argumentou contra essas conclusões. Ele era consumidor exacerbado de tabaco, e também um consultor da indústria do fumo.</p>
+<p>Ele se apoiava fortemente no dogma de que “correlação não implica causalidade”, e que seriam necessários muito mais dados e estudos para chegar a uma conclusão.</p>
+<p>Ele acreditava que a correlação observada entre tabagismo e câncer poderia ser explicada por fatores genéticos ou outros vieses, e não necessariamente por uma relação causal direta. Já que a correlação entre ambas era difícil de refutar, ele chegou a fazer o argumento de causalidade inversa: pessoas com tendência a ter câncer de pulmão teriam maior probabilidade de fumar!</p>
+<p>Fisher chegou a publicar artigos questionando a validade dos estudos epidemiológicos que associavam o tabagismo ao câncer.</p>
+<p>Essa postura de Fisher foi criticada por muitos na comunidade científica, especialmente à medida que mais evidências se acumulavam confirmando os perigos do tabagismo.</p>
+<p>Hoje, a ligação entre tabagismo e várias doenças graves é amplamente aceita e bem documentada, e as políticas de controle do tabaco têm sido implementadas globalmente para reduzir o consumo de cigarro e proteger a saúde pública.</p>
+<p>George Soros e a Teoria da Reflexidade</p>
+<p>Na estatística frequentista, extraio dados do mundo e com isso, encontro as probabilidades ocultas neste. Implicitamente, isto assume que o mundo vai fornecer as informações. dada uma série de consultas a ele. Em nenhum momento é possível mudar o mundo, remodelar à sua forma.</p>
+<p>Vejamos uma pessoa que, definitivamente, tem um ponto de vista oposto.</p>
+<p>George Soros é um mega investidor húngaro-americano. Ele é um dos homens mais ricos do mundo.</p>
+<p>Soros se autointitula um “filósofo fracassado”. O que ele queria mesmo era entender a verdade, mas como não conseguiu, buscou o dinheiro mesmo.</p>
+<p>George Soros é de origem húngara. Parte de sua infância ocorreu durante a Segunda Grande Guerra. Depois da guerra, foi para Londres estudar economia, e depois para os EUA, trabalhar com finanças.</p>
+<p>Apesar de multi-bilionário hoje, o período pós-guerra foi bastante complicado: “Soros pegou um trabalho de garçom em um restaurante chamado Quaglino’s, na área londrina de Mayfair, um lugar no qual aristocratas e astros de cinema jantavam e dançavam a noite toda. Às vezes, quando seu fluxo de dinheiro era quase zero, ele se sustentava comendo restos de profitelores. Anos mais tarde, ele se lembrava de ter inveja de um gato por estar comendo sardinhas, e ele, não.”</p>
+<p>Um dos segredos para ele partir do zero e se tornar um dos maiores investidores do mundo é a Teoria da Reflexividade.</p>
+<p><img src="images/image73.jpg" class="img-fluid"></p>
+<p>Figura George Soros</p>
+<p>Sobre a Teoria da Reflexividade, os livros de Soros têm 10 páginas para explicar esta teoria. E mais 200 páginas com outras ideias confusas e opiniões pessoais sobre inúmeros assuntos. Mas o ponto central é a Reflexividade.</p>
+<p>A Reflexividade é a ideia de Soros que contrasta com a Teoria do Mercado Eficiente. O mercado eficiente é um conceito em finanças que sugere que os preços das ações refletem todas as informações disponíveis. Qualquer nova informação relevante é rapidamente incorporada nos preços das ações - isso significa que é impossível “superar o mercado” consistentemente através de análise ou previsão, já que os preços já refletem todas as informações conhecidas.</p>
+<p>Ideia semelhante é a da Análise Fundamentalista: supostamente há um valor correto para a avaliação de uma empresa.</p>
+<p>Já a Reflexividade afirma o oposto, que os preços influenciam o fundamento.</p>
+<p>Fundamento -&gt; Preço</p>
+<p>Preço -&gt; Fundamento</p>
+<p>Vamos dissecar os pontos da Teoria da Reflexividade.</p>
+<p><img src="images/image90.jpg" class="img-fluid"></p>
+<p>Figura Reflexividade no mundo</p>
+<p>O mundo me influencia</p>
+<p>É óbvio que o mundo me influencia. Eu tomo as minhas ações, baseado nas informações que o mundo me dá. É assim que agimos, normalmente.</p>
+<p>Acontece que nem sempre isso ocorre. O que acontece é que nós temos um modelo mental do mundo, de todas as coisas que acontecem. E, muitas vezes, há algum fato que fura este modelo mental do mundo.</p>
+<p>Por exemplo, na minha cabeça ninguém é melhor do que o Neymar no ataque. De repente, surge algum jogador, o Rafinha Jr, desconhecido. Vai ser muito, muito difícil tirar da minha cabeça que o Rafinha Jr é melhor do que o Neymar.</p>
+<p>Mas para Soros, a coisa não é assim. Ele é alguém extremamente “dependente do caminho”. Então, mesmo que ele aposte um milhão no Neymar, se o Rafinha Jr for mesmo melhor que Neymar, ele é o primeiro a assumir o prejuízo (stop loss) e mudar a aposta.</p>
+<p>Em termos bayesianos, mudar as probabilidades baseado em novas evidências.</p>
+<p><img src="images/image68.jpg" class="img-fluid"></p>
+<p>Figura Stop Loss</p>
+<p>É extremamente difícil fazer o stop loss. Significa reconhecer o erro e recomeçar do zero, mesmo que se tenha perdido um tempo e energia enorme, seja num novo emprego, num empreendimento, numa aposta, num relacionamento. A grande maioria das pessoas continua a insistir no erro.</p>
+<p>Eu influencio o mundo</p>
+<p>A maioria das pessoas acham que é muito pequena para influenciar o mundo.</p>
+<p>Soros diz que as ações podem mudar os fundamentos de uma empresa, e mudando os fundamentos, muda-se o valor dela.</p>
+<p>A Reflexividade na prática: George Soros é famoso por seu papel na crise cambial de 1992, conhecida como “Quarta-feira Negra”. Ele fez grandes apostas contra a libra esterlina, acreditando que o Reino Unido não conseguiria manter a moeda dentro do Mecanismo Europeu de Taxas de Câmbio (ERM).</p>
+<p>Em 16 de setembro de 1992, suas especulações se mostraram corretas, forçando o governo britânico a retirar a libra do ERM e desvalorizá-la. Este movimento resultou em um lucro estimado de 1 bilhão de dólares para Soros e seu fundo Quantum</p>
+<p><img src="images/image17.png" class="img-fluid"></p>
+<p>Figura - Caricatura de Soros</p>
+<p>Equilíbrio?</p>
+<p>A maioria de nós não vive a Teoria da Reflexidade. A maioria de nós não aplica o stop loss, quando o mundo diz que estamos errados. E também a maioria de nós não acredita que pode influenciar o mundo.</p>
+<p>Soros estudou Economia, e questionava noções como o equilíbrio a longo prazo dos modelos. Quando o mercado ficou em equilíbrio?</p>
+<p>Soros diz, no livro “A Alquimia das Finanças”, que o segredo não é fazer previsões corretas, e nem que a teoria dele vai ajudar a fazer previsões. O que ele faz é muita tentativa e erro, incluindo julgamentos objetivos e subjetivos, ficando com a parte que funciona e descartando o que não funciona. O segredo não é fazer precisões certeiras sempre, mas em corrigir rapidamente o rumo.</p>
+<p>É um conceito que lembra a Via Negativa, de Nassim Taleb. &nbsp;A ideia central é que, em vez de tentar melhorar algo adicionando mais elementos, você pode melhorar removendo o que é prejudicial. Podemos não saber exatamente o que é bom, o caminho correto, porém, sabemos o que é ruim, caminhos errados que devem ser eliminados.</p>
+<p>Aproveitando a deixa sobre Nassim Taleb, ele, no livro “Fooled by Randomness”, descreve Soros como um homem paradoxal, cheio de atitudes contraditórias.</p>
+<p>Uma vez, Soros estava jogando tênis com um amigo, e contou porque achava que haveria uma grande queda na bolsa de Nova Iorque na semana seguinte. Ele citou argumentos detalhados, com muitos raciocínios abstratos que o amigo não conseguiu entender.</p>
+<p>Na semana seguinte, a bolsa subiu fortemente.</p>
+<p>No outro domingo do tênis, o amigo perguntou se a subida da bolsa o tinha afetado.</p>
+<p>Soros respondeu: “Fiz uma grana alta. Estava desconfortável com a posição que tinha assumido. Mudei de ideia”.</p>
+<p>Soros é capaz de colocar uma grande verba sob responsabilidade de alguém e na semana seguinte simplesmente abortar a iniciativa e demitir a pessoa. Tomar uma posição extremamente crítica, para depois apoiar veementemente. É a parte da realidade mudar seu julgamento.</p>
+<p>Mas não se engane. Soros estuda muito sobre o mundo. Sabia sobre regras. Tinha informações que meros mortais não têm. E sempre formulava teses elaboradas antes de investir.</p>
+<p>George Soros, definitivamente, não é um frequentista. Ele não espera os dados do mundo virem, para serem coletados, e daí tomar uma decisão. Muito pelo contrário, são as decisões deles que influenciam o mundo.</p>
+<p>“Prefiro ganhar dinheiro a ter razão” - George Soros.</p>
+<p>P-Hacking</p>
+<p>Testes de Hipóteses, com o seu famoso p-value, são métodos extremamente científicos e embasados estatisticamente para chegar a conclusões robustas, certo? Nem tanto. Há uma prática chamada p-hacking, que significa “hackear o p-value”.</p>
+<p>Há um incentivo para que autores publiquem artigos, e para artigos serem publicados, os dados devem ter validade estatística. Para tal, é comum utilizar testes de hipóteses, que, conforme o nome indica, servem para testar o quanto a hipótese é devido a uma coincidência, ao acaso, ou não.</p>
+<p>O p-hacking é uma prática questionável em pesquisa científica onde os dados são analisados de várias maneiras até que se encontre um resultado estatisticamente significativo, geralmente um p-valor menor que 0,05.</p>
+<p>Se o valor de referência é 0,05, então os pesquisadores podem dar uma “forçada” para que os resultados fiquem dentro deste valor.</p>
+<p>Um artigo interessante é o “P-hacking in Top-tier Management Journals”, por Joel A.C. Baum and Philip Bromiley. Eles analisaram dados de revistas de prestígio (Academy of Management Journal, Administrative Science Quarterly)</p>
+<p>A curva contínua indica a frequência teórica de p-values, e é tirada do paper citado.</p>
+<p><img src="images/image32.png" class="img-fluid"></p>
+<p>A linha vermelha, valores experimentais coletados, o que indica um viés de seleção: vários valores muito próximos, mas menores, que 0,05; poucos maiores.</p>
+<p><img src="images/image53.png" class="img-fluid"></p>
+<p>Aqui estão algumas formas comuns de p-hacking:</p>
+<p>Coletar mais dados: Continuar a coletar dados até que o resultado desejado seja alcançado.</p>
+<p>Selecionar variáveis: Testar várias variáveis e só reportar aquelas que mostram significância.</p>
+<p>Reanalisar dados: Reanalisar os dados de diferentes maneiras até encontrar um resultado significativo.</p>
+<p>Excluir outliers: Remover pontos de dados que não suportam a hipótese.</p>
+<p>Formular hipóteses após dados favoráveis: O ideal é ter a hipótese e levantar dados para testar, não o inverso.</p>
+<p>O problema com o p-hacking é que ele aumenta a probabilidade de encontrar resultados significativos por acaso, comprometendo a integridade da pesquisa. Para evitar isso, os pesquisadores devem pré-registrar seus estudos e análises, ser transparentes sobre todas as análises realizadas e idealmente publicar até mesmo se não obteve o resultado esperado.</p>
+<p>Você trocaria um bode por um carro?</p>
+<p>Imagine um programa de auditório, tipo Sílvio Santos, com três portas fechadas. Atrás de uma das portas, um belíssimo automóvel 0 Km, por trás das outras duas, um bode em cada. As três portas estão numeradas, de 1 a 3.</p>
+<p>O participante escolhe uma das três portas, digamos, a porta 1. O apresentador, fazendo um suspense enorme, abre uma das duas portas restantes, digamos a porta 2, revelando um bode atrás dela!</p>
+<p>A seguir, ele faz uma proposta ao participante: você quer mudar a sua escolha? Desistir da porta 1, escolhida anteriormente e escolher a porta restante, a 3?</p>
+<p><img src="images/image69.png" class="img-fluid"></p>
+<p>Figura 67 - Ilustração do problema de Monty Hall</p>
+<p>E aí, o participante deve ou não mudar sua escolha?</p>
+<p>Esta questão não é nova. Muito pelo contrário. A mesma questão foi feita em 1990 à Marilyn vos Savant, que tinha seção na revista Parade magazine, onde ela respondia a perguntas diversas. Nota: Marilyn era conhecida como a pessoa que tinha o QI mais alto do mundo!</p>
+<p>Após a resposta de Marilyn, este problema ficou conhecido por “Monty Hall Problem”, por conta de um programa de auditório americano, ao estilo dos que temos no Brasil.</p>
+<p>Marilyn respondeu que sim, o participante deve trocar de porta. A resposta criou polêmica. Ela recebeu cerca de 10 mil cartas de leitores furiosos, irados com o raciocínio empregado. Inclusive, dessas cartas todas, cerca de mil eram de acadêmicos, criticando veementemente a resposta dada, e exigindo retratação da autora!</p>
+<p>Porém, Marilyn estava correta, e outra legião de acadêmicos colocou-se ao seu lado.</p>
+<p>Vejamos a seguir dois caminhos: uma justificativa teórica e uma simulação em Python para colocar o tema à prova.</p>
+<p>A resposta contraintuitiva é que você sempre deve trocar de porta.</p>
+<p>No início, a probabilidade de o carro estar atrás da porta escolhida é de 1/3, enquanto a probabilidade de estar atrás de uma das outras duas portas é de 2/3.</p>
+<p>Quando o apresentador abre uma das portas que você não escolheu, mostrando um bode, ele não muda a probabilidade de sua escolha inicial, que permanece em 1/3. No entanto, a probabilidade de o carro estar atrás da outra porta fechada (que você não escolheu inicialmente) agora é de 2/3, pois o apresentador sempre vai abrir uma porta que tem um bode.</p>
+<p>Note este ponto: o apresentador sempre vai abrir a porta com o bode, e nunca a com o carro. O apresentador sabe onde o carro está, e obviamente não vai abrir esta porta, para não acabar com a brincadeira.</p>
+<p>Portanto, trocar de porta dobra suas chances de ganhar o carro de 1/3 para 2/3.</p>
+<p>O problema causou inúmeras controvérsias, por conta do raciocínio: “agora tenho apenas duas portas, então a probabilidade é de 50%”. Entretanto, são apenas duas portas condicionadas ao fato do apresentador, sabendo a configuração das alternativas, ter eliminado uma das portas com o bode.</p>
+<p>Este problema ilustra a dificuldade que as pessoas têm em intuir sobre probabilidades em geral. Portanto, técnicas de probabilidade e estatística são uma enorme vantagem competitiva para quem as domina de fato.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="quarto-libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

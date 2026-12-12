@@ -1,0 +1,468 @@
+## Revisão de probabilidades
+
+Espaço amostral
+
+O espaço amostral é um conceito fundamental em probabilidade e estatística. Ele representa o conjunto de todos os possíveis resultados de um experimento aleatório.
+
+Por exemplo, ao lançar um dado de seis faces, o espaço amostral consiste no conjunto de resultados possíveis do dado: {1, 2, 3, 4, 5, 6}.
+
+Se for uma moeda, o espaço amostral será {C, K}, onde C representa Cara e K representa Coroa.
+
+Se eu lançar duas moedas e verificar o resultado de ambas, o espaço amostral será a de combinações possíveis {(C, C), (C, K), (K, C), (K, K)}.
+
+É possível visualizar o espaço amostral como uma árvore de combinações. A primeira moeda pode dar cara ou coroa. E a segunda moeda, também.
+
+
+![](images/image45.png)
+
+Figura  Árvore de combinações
+
+Exercício: Dois dados
+
+Lance dois dados de seis faces e veja o resultado de ambos. Qual o espaço amostral?
+
+Resolução: Cada um dos dados tem espaço amostral {1, 2, 3, 4, 5, 6}. O espaço amostral da combinação de ambos será:
+
+{(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (2,1), (2,2), (2,3), (2,4), (2,5), (2,6), (3,1), (3,2), (3,3), (3,4), (3,5), (3,6), (4,1), (4,2), (4,3), (4,4), (4,5), (4,6), (5,1), (5,2), (5,3), (5,4), (5,5), (5,6), (6,1), (6,2), (6,3), (6,4), (6,5), (6,6)}.
+
+Exercício: Urna com três bolas numeradas
+
+Uma urna contém três bolas numeradas: 1, 2 e 3. Se as três bolas são retiradas, uma após a outra, sem reposição, qual é o espaço amostral deste experimento?
+
+Resolução: O espaço amostral das bolas numeradas sorteadas será dado por:
+
+{123, 132, 213, 231, 312, 321}
+
+É possível (e recomendável) resolver manualmente os exercícios, porém, a título de curiosidade, segue um código em Python para gerar todas as permutações possíveis de uma lista.
+
+from itertools import permutations
+
+#Utilizando a função permutations da biblioteca itertools
+
+lista =[1,2,3]
+
+comb=permutations(lista,3)
+
+resultado = list(comb)
+
+print(resultado)
+
+
+![](images/image63.png)
+
+Leis de Probabilidade
+
+A probabilidade é expressa como uma fração ou número decimal entre 0 e 1. Ela quantifica a chance de um evento ocorrer dentro do espaço amostral.
+
+Por exemplo, ao jogar uma moeda para cima e observar o resultado, teremos 0,5 (ou 50%) de chances de ter cara ou ter coroa.
+
+Sendo  um evento aleatório qualquer, podemos encontrar a probabilidade de  utilizando a seguinte forma:
+
+De tal forma que:
+
+Vamos considerar um exemplo hipotético para calcular a probabilidade de um cliente realizar uma compra ao entrar em nossa loja. Após coletar os dados, verificamos que 1000 clientes visitaram a loja, e desses, 500 efetuaram uma compra. Portanto, a probabilidade de um cliente comprar é:
+
+Ao trabalharmos com probabilidades, é fundamental definirmos o evento de interesse. Nesse caso, o evento de interesse é o cliente comprar. A notação padrão para o evento de interesse (sucesso) ocorrer é o número 1, e para o evento de não interesse (fracasso) é o 0. Em nosso exemplo, temos:
+
+Portanto, a probabilidade de o evento não ocorrer é o espaço complementar:
+
+A seguinte propriedade deve ser sempre respeitada:
+
+Ou seja, a probabilidade de o evento de interesse ocorrer mais a probabilidade de não ocorrer deve fechar em 1 (100%).
+
+Regras da Adição e Multiplicação
+
+Regra Aditiva
+
+A regra aditiva é usada para calcular a probabilidade de que pelo menos um de dois eventos mutuamente exclusivos ocorra. Conforme o nome indica, a probabilidade de ambas ocorrerem é a soma da probabilidade individual.
+
+Eventos mutuamente exclusivos são aqueles que não podem acontecer ao mesmo tempo.
+
+
+![](images/image82.png)
+
+Figura  Eventos mutuamente exclusivos
+
+Exemplo: Suponha que você tenha um dado de seis faces. Qual é a probabilidade de obter um valor 2 ou um 5?
+
+Probabilidade de rolar um 2:
+
+Probabilidade de rolar um 5:
+
+Como esses eventos são mutuamente exclusivos (não podem ocorrer ao mesmo tempo), usamos a regra aditiva:
+
+Regra Multiplicativa
+
+A regra multiplicativa é usada para calcular a probabilidade de que dois eventos independentes ocorram juntos. Eventos independentes são aqueles onde a ocorrência de um não afeta a ocorrência do outro.
+
+
+![](images/image09.png)
+
+Figura  Interseção de Eventos
+
+Exemplo: Suponha que você tenha um baralho de 52 cartas. Qual é a probabilidade de tirar um Ás e, em seguida, um Rei, sem reposição?
+
+Probabilidade de tirar um Ás:
+
+Após tirar um Ás, restam 51 cartas, então a probabilidade de tirar um Rei:
+
+Como esses eventos são independentes, usamos a regra multiplicativa:
+
+Variáveis Aleatórias Discretas e Contínuas
+
+Há diversas distribuições de probabilidades, que não vamos detalhar aqui por estarem cobertas no módulo de estatística.
+
+Uma variável aleatória é classificada conforme a natureza do conjunto de valores que ela pode assumir. Os dois tipos de variáveis aleatórias mais importantes são as variáveis aleatórias discretas e as variáveis aleatórias contínuas.
+
+Variável Aleatória Discreta:
+
+Usualmente os valores de uma variável aleatória. discreta são oriundos de um processo de contagem. Assumem valores inteiros. Exemplos são quantidade de ligações por dia de call center, quantidade de clientes que entram em uma loja etc.
+
+Variáveis aleatórias discretas comuns são Binomial, Geométrica, Binomial negativa, etc.
+
+
+![](images/image28.png)
+
+Figura  Variável aleatória Binomial
+
+Variável Aleatória Contínua:
+
+Os valores de uma v.a. contínua assumem um número infinito incontável de valores. Assumem números reais. Geralmente são oriundos de algum processo de medição. Exemplos: Tempo (em minutos) das ligações que um call center recebe, valor (em reais) que os clientes compram em uma loja etc.
+
+Variáveis aleatórias contínuas comuns são Normal, Exponencial, Uniforme contínua, etc.
+
+
+![](images/image46.png)
+
+Figura  Distribuição Normal ou Gaussiana
+
+Correlação e causalidade
+
+Para medir a força da correlação entre duas variáveis quantitativas, pode ser utilizado o coeficiente de correlação de Pearson.
+
+O coeficiente de correlação de Pearson é um valor numérico que vai de -1 a 1. Quanto mais próxima de 1, mais forte será a correlação entre as duas variáveis de forma positiva (quando uma variável aumenta a outra também aumenta). Quanto mais próximo de -1 for a correlação, mais forte será a correlação de forma negativa (quando uma variável aumenta a outra diminui).
+
+
+![](images/image62.png)
+
+Figura 10 Analisando a correlação pelo gráfico de dispersão
+
+Para mensurar a força da correlação entre um par de variáveis, podemos calcular o coeficiente de correlação linear de Pearson com a seguinte equação:
+
+Os pacotes computacionais atuais já calculam o valor mencionado, então não nos preocuparemos com a fórmula.
+
+O coeficiente de correlação, denotado pela letra grega  (rho). Vamos utilizar a tabela abaixo para nos orientar na interpretação desse valor.
+
+
+![](images/image77.png)
+
+Figura 11 Interpretando valores do coeficiente de correlação
+
+Um cuidado é que Correlação não implica causalidade: Só porque duas variáveis estão correlacionadas não significa que uma causa a outra.
+
+Exemplo clássico: Existe uma correlação entre o número de pessoas que se afogam em piscinas e o número de filmes estrelados por Nicolas Cage em um ano. Claramente, Nicolas Cage não causa afogamentos; isso é apenas uma coincidência.
+
+
+![](images/image02.png)
+
+Figura  Correlação espúria. https://www.tylervigen.com/spurious-correlations
+
+Estabelecer causalidade não é tarefa simples, principalmente em processos complexos. Para estabelecer causalidade, idealmente, precisamos de experimentos controlados onde todas as variáveis, exceto a que está sendo estudada, são mantidas constantes. No entanto, isso nem sempre é possível ou ético, especialmente em estudos envolvendo seres humanos.
+
+Já calcular correlação é uma tarefa objetiva e simples.
+
+No final das contas, queremos encontrar causalidade, a fim dos modelos serem preditivos, e não apenas ruído.
+
+O ideal é ver a correlação como um indício de causalidade, sendo que esta deve ser melhor investigada por outras metodologias.
+
+Valor Esperado
+
+O valor esperado, também conhecido como esperança matemática ou média esperada, representa a média ponderada de todos os possíveis resultados de uma variável aleatória, onde os pesos são as probabilidades de cada resultado.
+
+É um conceito bastante importante, por representar a expectativa de um resultado após muitas repetições.
+
+Para calcular o valor esperado  de uma variável aleatória discreta  com possíveis valores  e respectivas probabilidades :
+
+Para uma variável aleatória contínua, o valor esperado é calculado usando uma integral:
+
+onde (f(x)) é a função densidade de probabilidade.
+
+Em termos simples, o valor esperado é a média dos resultados que você esperaria se pudesse repetir um experimento um grande número de vezes. Por exemplo, se você jogar um dado justo, o valor esperado do resultado é 3,5, pois:
+
+Entretanto, alguns cuidados práticos. O “grande número de vezes” pode demorar a ocorrer na prática. Vejamos a discussão a seguir.
+
+Case: As Três lições de Ed Thorp
+
+O lendário Edward Thorp, matemático e investidor, é conhecido por suas estratégias inovadoras tanto no mundo dos jogos quanto no mercado financeiro. Três lições do grande mestre:
+
+Não jogar quando valor esperado for negativo
+
+Apostar somente quando tiver uma vantagem (edge)
+
+Mensurar o tamanho da aposta
+
+
+![](images/image38.jpg)
+
+Figura  - Três lições de Ed Thorp
+
+Não jogar jogos com valor esperado negativo: Thorp comenta que nunca jogou na loteria, e que o BlackJack para ele era mais um exercício de matemática do que um jogo de azar. Quando você provavelmente vai perder, fique fora, não entre!
+
+Explorar uma vantagem (edge): Identificar casos em que há uma vantagem, um valor esperado positivo, e aí sim, entrar. No caso de Thorp, ele inventou métodos como contagem de cartas no BlackJack (cassinos mudaram as regras por causa dele) e uma versão inicial da famosa fórmula de Black-Scholes (antes dos pesquisadores Black e Scholes – porém, Thorp não publicou academicamente os resultados). Ele utilizou tais vantagens para bater os cassinos e os mercados e faturar alguns bilhões de dólares com isso.
+
+Mensurar o tamanho da aposta: mesmo quando há um valor esperado positivo, é possível perder no curto prazo, dada a volatilidade deste tipo de sistema. É a chamada “Ruína do apostador”. Por isso, é importante limitar riscos, não quebrar, utilizando um critério de aposta proporcional ao patrimônio.
+
+Esses princípios são a base da abordagem de Thorp para a gestão de riscos e oportunidades, seja em jogos, nos mercados financeiros ou na nossa própria vida!
+
+Quando um apostador com recursos finitos aposta continuamente contra outro, com recursos infinitos, ele vai à ruína – mesmo se a chance de vitória for de 50% ou um pouco maior.
+
+A razão para isso é simples. Há uma volatilidade natural na série contínua de apostas, e o apostador quebra quando chega ao limite. Já a casa, por ter muito mais recursos, consegue aguentar a volatilidade e capturar o ganho do valor esperado da aposta.
+
+Basta uma simulação simples em Excel para ilustrar. Quando o gráfico chega no negativo, acabou para o apostador. Tudo o que está à direita não existe mais, porque ele não vai conseguir se alavancar para continuar no jogo.
+
+
+![](images/image74.png)
+
+Figura  Ruína do apostador
+
+Mesmo se o valor for maior do que 50%, numa aposta totalmente justa, é possível ocorrer a ruína do apostador.
+
+Tem uma parte paradoxal, porque o Valor Esperado é positivo.
+
+O que ocorre é a dependência do caminho. O Valor Esperado é válido pressupondo infinitas interações. Na vida real, seguimos um caminho, temos o resultado de uma aposta que vai influenciar as futuras. E, se eu quebrar uma vez, é suficiente para prejudicar todo o futuro. Não adianta de nada ter um longo prazo promissor se estivermos fora do jogo no curto prazo.
+
+Mesmo quando temos mais de 50% de chances de vencer, pode ocorrer a ruína do apostador. Imagine que você tem R$ 50 mil, e aposta todo o valor numa só tacada. Pode dar o azar de perder tudo na primeira aposta!
+
+
+![](images/image19.png)
+
+Figura  Ruína do apostador e dependência do caminho
+
+Um valor esperado positivo vai te dar uma vantagem a longo prazo, porém, mesmo assim, você tem a chance de quebrar no curto prazo.
+
+Quando temos menos de 50% de chance de vencer, a ruína do apostador se torna mais realidade do que nunca.
+
+
+![](images/image55.png)
+
+Figura  Você está perdido quando o valor esperado é negativo
+
+Esse conceito ilustra a importância da gestão de risco e da limitação de apostas em jogos de azar.
+
+Exercício: Lançamento de moeda
+
+Uma moeda honesta é lançada 3 vezes. Qual a probabilidade de obtermos 2 caras e 1 coroa, em qualquer ordem?
+
+Resposta. Seja C = cara e K = coroa. Espaço amostral: {CCC, CCK, CKC, KCC, KKC, KCK, CKK, KKK} (8 possibilidades)
+
+Eventos favoráveis: {CCK, CKC, KCC} (3 possibilidades)
+
+Probabilidade: 3/8
+
+Exercício: Soma de dois dados
+
+Dois dados honestos são lançados. Qual a probabilidade da soma dos resultados ser 7?
+
+Resposta: Espaço amostral: 6 x 6 = 36 possibilidades
+
+Eventos favoráveis: {(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)} (6 possibilidades)
+
+Probabilidade: 6/36 = 1/6
+
+Exercício: Bolas retiradas da urna
+
+Pergunta: Uma urna contém 5 bolas vermelhas, 3 bolas azuis e 2 bolas amarelas. Uma bola é retirada ao acaso. Qual a probabilidade de a bola não ser vermelha?
+
+Resposta: Eventos favoráveis (não vermelhas): 3 + 2 = 5
+
+Probabilidade: 5/10 = 1/2
+
+Exercício: Probabilidade de Eventos Independentes
+
+Eventos Independentes: Em uma escola, a probabilidade de um aluno gostar de matemática é de 0,6 e a probabilidade de gostar de futebol é de 0,7. Se esses eventos são independentes, qual a probabilidade de um aluno gostar de ambos?
+
+Obs. Dois eventos são independentes quando
+
+Resposta: Como são eventos independentes e queremos a intersecção de ambos os estados, temos 0,6 * 0,7 = 0,42.
+
+Exercício: Puzzle dos gatos e probabilidades
+
+O Prof. Stewart estava a conversar com a Sra. Silva.
+
+Prof. Stewart: Vejo que você tem um gato. O rabinho branco dele é muito bonitinho! Quantos você tem?
+
+Sra. Silva: Não muitos. A senhora Oliveira, minha vizinha, tem 20, muito mais do que eu.
+
+Prof. Stewart: Você ainda não me disse quantos gatos você tem!
+
+Sra. Silva, sabendo que o prof. Stewart gosta de puzzles matemáticos: Se você escolher 2 dos meus gatos ao acaso, a probabilidade de que ambos tenham rabo branco é de exatamente 50%.
+
+Prof. Stewart: Isso não me diz quantos gatos você tem!
+
+Sra. Silva: Diz sim.
+
+Quantos gatos tem a senhora Silva? E quantos tem o rabo branco?
+
+Resposta:
+
+Podemos contar o número de possibilidades de combinações através da fórmula Comb(n,p) = n! /(p! (n-p)!), onde queremos combinar n elementos em grupo de tamanho p.
+
+Ex. No caso dos gatos, Comb(4,2) = 4! / (2!2!) = 6, ou seja, podemos criar 6 combinações de pares de gatos a escolher.
+
+Se forem 3 de rabo branco, Comb(3,2) = 3!/(2!1!) = 3.
+
+Dessa forma, se forem 4 gatos no total, e 3 de rabo branco, temos 3 combinações que darão dois gatos de rabo branco, e 6 combinações no total, resultando no 50% pedido.
+
+
+![](images/image64.png)
+
+Figura  Gatos e mais gatos
+
+Há outra solução: 21 gatos, onde 15 têm rabo branco – daí a restrição de ser menos de 20.
+
+Adaptado de: Curiosidades matemáticas do prof Stewart, de Ian Stewart.
+
+Exercício: Valor Esperado
+
+Tenho 3 cenários que estimei para um investimento, Pessimista, Regular e Otimista.
+
+A probabilidade de cada cenário ocorrer é dada por 20%, 60% e 20%, respectivamente.
+
+E o ganho/prejuízo de cada cenário é dado por R$ -2.700, R$ 1.000 e R$ 2.200, respectivamente.
+
+Qual o valor esperado deste investimento?
+
+Resposta:
+
+Valor esperado = 0,2*(-2700) + 0,6*1000 + 0,2*2200 = 500
+
+Exercício: O jogo dos dados esquisitos
+
+O “Jogo dos Dados Esquisitos” consiste em três dados, A, B e C.
+
+Cada uma das seis faces dos dados tem um número.
+
+A =[20, 22, 41, 43, 95, 99]
+
+B = [5, 7, 66, 67, 88, 89]
+
+C =[30, 35, 52, 57, 72, 73]
+
+Há dois jogadores, você e o Sr. Smith. O jogo consiste no primeiro jogador escolher um dos dados e jogar. A seguir, o segundo jogador escolhe um dos dados restante e lança.
+
+Quem obtiver o maior valor, vence.
+
+O Sr. Smith faz um comentário: “Como eu sou seu amigo, quero te dar chance maior de vencer, e deixo você começar iniciando o jogo, por ter mais alternativas”.
+
+Você aceita a sugestão do Sr. Smith e começa jogando? Por quê?
+
+Resposta:
+
+Não aceite a sugestão, e sugira que o oponente comece.
+
+Este é um exemplo de “dados intransitivos”. Como no papel, pedra e tesoura.
+
+Há 36 combinações possíveis (6×6), nos confrontos entre dois dados.
+
+Basta simular no Excel ou no Python, ou na mão mesmo, todos os resultados. Isso, posto:
+
+
+![](images/image87.png)
+
+Figura  Tabela de possibilidades
+
+A vence B
+
+C vence A
+
+B vence C
+
+Se eu escolher primeiro o A, ele escolhe o C.
+
+Se eu escolher primeiro o B, ele escolhe o A.
+
+Se eu escolher primeiro o C, ele escolhe o B.
+
+Analogamente, é como se fosse um jankenpô onde um oponente começa primeiro e o outro escolhe, ao invés de ser simultâneo:
+
+Se eu escolher pedra, ele escolhe papel.
+
+Se eu escolher papel, ele escolhe tesoura.
+
+Se eu escolher tesoura, ele escolhe pedra.
+
+Este é um jogo intransitivo, pelas características citadas.
+
+Adendo: Pediram para eu estimar a chance de vitória do Sr. Smith. Vamos lá.
+
+Eu x Sr. Smith
+
+A X B: 20/36 = 55,5% (Sr. Smith)
+
+B X C: 20/36 = 55,5% (Sr. Smith)
+
+C X A: 20/36 = 55,5% (Sr. Smith)
+
+Como há mesma probabilidade de eu começar escolhendo o dado A, B ou C, a probabilidade total é a média das três. Como são iguais, a probabilidade do Sr. Smith vencer é de 55,5%.
+
+Vamos conferir simulando com mil trials. Uma rotinazinha em Python resolve. Se quiser rodar, segue abaixo.
+
+Esta rotina sorteia um dado para mim – o dado do Sr. Smith é dado pela regra acima.
+
+A seguir, com o dado escolhido, a rotina simula o sorteio do dado:
+
+
+![](images/image11.png)
+
+Fazendo mil rodadas:
+
+
+![](images/image29.png)
+
+Realmente, dá em torno de 55% a chance do Sr. Smith vencer, embora de vez em quando eu possa vencer.
+
+Segue código do Python, caso queira rodar:
+
+import random
+
+A =[20, 22, 41, 43, 95, 99]
+B = [5, 7, 66, 67, 88, 89]
+C =[30, 35, 52, 57, 72, 73]
+
+vecDados = [A, B, C]
+
+VitoriasMinhas =0 
+VitoriasSmith =0 
+label = [“A”,”B”,”C”]
+
+for trial in range(1000):
+    #Eu escolho valor aleatório
+    #’A’= 0, ‘B’ = 1, ‘C’ = 2
+    Eu  = random.choice([0,1,2])
+    
+    #Sr. Smith: Se A, escolhe C; se B, escolhe A; se C, escolhe B    
+    if Eu ==0:
+        Smith = 2
+    elif  Eu ==1:
+        Smith = 0
+    else:
+        Smith = 1
+        
+    #Vamos rolar os dados!
+    dadoMeu = random.choice(vecDados[Eu])
+    dadoSmith = random.choice(vecDados[Smith])
+    
+    print(f”Rodada {trial}. Dado meu: {label[Eu]}. Dado Smith: {label[Smith]}. Sorteio Eu: {dadoMeu } Sorteio Smith: {dadoSmith} “)
+    
+    if dadoMeu >dadoSmith:
+        VitoriasMinhas +=1
+        print(f”Rodada {trial}: Vitória Minha. Eu {VitoriasMinhas} x Smith {VitoriasSmith}”)
+    else:
+        VitoriasSmith +=1
+        print(f”Rodada {trial}: Vitória Smith. Eu {VitoriasMinhas} x Smith {VitoriasSmith}”)
+
+print(“————-“)
+print(f”Vitórias Smith: {VitoriasSmith*100/1000}%”)
+
+Nota: Um cuidado é que as aspas desconfiguram ao copiar e colar na IDE. Basta corrigir, manualmente, as mesmas.
+

@@ -1,0 +1,779 @@
+## Introdução à Inferência Bayesiana
+
+A inferência consiste em chegar a uma conclusão sobre algo desconhecido, com base em observações. E a inferência bayesiana consiste em utilizar a regra de Bayes para atualizar uma crença com base em novas evidências.
+
+Passos para inferência bayesiana
+
+Como eu posso utilizar a teoria mostrada para fazer inferências, combinando conhecimento prévio com novos conhecimentos?
+
+Para tal, seguir o seguinte roteiro:
+
+1. Definir o Problema.
+
+Identifique a questão ou hipótese que você deseja testar.
+
+2. Coletar Dados
+
+Reúna os dados ou evidências que serão usados. Certifique-se de que os dados sejam relevantes e de boa qualidade.
+
+3. Estabelecer as Probabilidades A Priori
+
+Determine as probabilidades iniciais  com base em conhecimento prévio ou suposições.
+
+Essas probabilidades representam suas crenças antes de observar os novos dados.
+
+4. Calcular a Verossimilhança
+
+Calcule a probabilidade de observar os dados caso a hipótese seja verdadeira, ou seja,  . Há livros que adotam o termo “verossimilhança” para este termo – vamos adotar aqui o termo “evidência”, por ser mais natural.
+
+5. Aplicar o Teorema de Bayes
+
+Use o Teorema de Bayes para atualizar as probabilidades a priori com base nos novos dados.
+
+Onde  é a probabilidade total de B. Este é como um fator de normalização das probabilidades.
+
+E  é o posterior, ou seja, a nova probabilidade calculada a partir de novas evidências e do conhecimento anterior.
+
+
+![](images/image50.png)
+
+Figura  Interpretação do Teorema de Bayes
+
+No caso em que há apenas dois eventos,  e o complemento de  (notação ),  pode ser calculada como:
+
+Dessa forma, podemos reescrever a fórmula como
+
+Esta é uma forma menos compacta de ver a equação, porém será mais usual nos casos em que é possível dividir o espaço amostral em  e , conforme será ilustrado nos exemplos dos tópicos seguintes.
+
+6. Interpretar os Resultados
+
+Analise as probabilidades a posteriori  para tirar conclusões sobre a hipótese.
+
+Compare as probabilidades a posteriori com as a priori para ver como as novas evidências mudaram suas crenças.
+
+7. Tomar Decisões
+
+Use as probabilidades a posteriori para analisar cenários e tomar decisões.
+
+Exercício: Como modelar um ataque terrorista com aviões
+
+O problema a seguir é baseado no livro “O Sinal e o Ruído”, de Nate Silver.
+
+A estatística bayesiana modela eventos de forma bastante condizendo com a noção de mundo.
+
+Um evento extremo citado no livro é o do ataque à Torres gêmeas, em 2001. O que antes parecia ser impossível, coisa de filme, passou a ser bastante mais provável após os ataques. Vejamos como seria possível modelar isso.
+
+Seja o evento A, o prior: estimativa inicial de terroristas atingirem um prédio nos EUA com um avião.
+
+Como é um evento extremamente raro, nunca visto antes de 2001, vamos dar uma chance em 20 mil, ou seja:
+
+Vamos atualizar este prior, dado que ocorreu o ataque, ou seja, o primeiro avião chocou-se contra a torre por um ataque terrorista.
+
+Seja B o evento de um avião se chocar contra um arranha-céu nos EUA.
+
+A probabilidade condicional, do avião se chocar dado um ataque, é de 100% (lembre-se de que estamos modelando o primeiro ataque).
+
+E seja a chance de colisão sem ataque terrorista, ou seja, por acidente, um valor estimado 0,008%
+
+Jogando na fórmula de Bayes
+
+Colocando os números estimados na fórmula, a probabilidade posterior fica:
+
+Ou seja, a probabilidade de um terrorista utilizar um avião para atacar um prédio nos EUA aumenta de 0,005% para 38,5%, mostrando, intuitivamente, que é muito mais provável.
+
+Com o segundo avião, fazemos exatamente a mesma conta, porém, mudando o prior para 38,5%. Aí, obtemos um valor posterior de 99,9%, ou seja, definitivamente, aviões são uma arma possível de serem utilizadas por terroristas. Não por acaso, medidas de segurança foram tomadas em todos os aeroportos do mundo!
+
+Case: Filtro de spam a partir de palavra-chave
+
+Você está desenvolvendo um filtro de spam para um serviço de e-mail. O objetivo é classificar um texto recebido como spam ou não. Vamos ver como utilizar o Teorema de Bayes para determinar a probabilidade de um e-mail ser spam com base em palavras-chave.
+
+Vamos utilizar as seguintes estimativas:
+
+Probabilidade a priori de um e-mail ser spam:
+
+Probabilidade de uma palavra específica, digamos “ganhe dinheiro”, aparecer em um e-mail de spam:
+
+Probabilidade da palavra “ganhe dinheiro” aparecer em um e-mail não spam:
+
+Como são feitas as estimativas acima? Essas podem ser feitas utilizando a base histórica de e-mails do provedor de serviço, e rótulos feitos de forma manual, ou pelos próprios usuários, para calcular as probabilidades de ser spam, e as probabilidades condicionais.
+
+Nota: É por isso que, quando você assinala uma mensagem como “spam”, você ajuda o algoritmo de filtros de e-mail.
+
+A fórmula de Bayes é:
+
+Portanto:
+
+Ou seja, ao aparecer a palavra “Ganhe dinheiro” no e-mail, há 77,4% de chance de ser spam, dados os parâmetros acima.
+
+Uma confusão possível, é:  e o  não deveriam somar 1?
+
+A resposta é “Não”. Imagine que o universo de todos os e-mails seja a área toda do retângulo abaixo. Os que são classificados como “spam”, são os proporcionais da área vermelha.
+
+Daí, dividimos as áreas em aquelas que têm a palavra “ganhe dinheiro” e aquelas que não têm a palavra “ganhe dinheiro”.
+
+
+![](images/image66.png)
+
+Figura  Visualizando o teorema de Bayes
+
+O  significa: dos emails que são com certeza spam, 80% têm a palavra “Ganhe dinheiro” no corpo do texto.
+
+O  significa: dos emails que são com certeza legítimos, apenas 10% têm a palavra “Ganhe dinheiro” no corpo do texto.
+
+Por isso, não somam 100%. Vai somar 100% na outra dimensão: para todos os e-mails spam, a soma da porcentagem com “Ganhe dinheiro” com a porcentagem sem “Ganhe dinheiro” vai dar 100%. Para todos os e-mails não spam, idem.
+
+Outra questão, a ser respondida mais à frente, é: dado que há diversas palavras-chave possíveis para filtrar spam, como combinar o resultado delas para classificar o e-mail?
+
+Case: Quem escreveu os Federalist Papers?
+
+Os Federalist Papers são uma coleção artigos escritos por volta de 1788 para promover a ratificação da Constituição dos Estados Unidos. Embora a maioria dos artigos tenha sido atribuída claramente a Alexander Hamilton ou James Madison, a autoria de alguns artigos permaneceu incerta.
+
+
+![](images/image84.jpg)
+
+Figura  Papers Federalistas
+
+Para resolver essa disputa, estatísticos aplicaram várias técnicas de análise de texto. Uma destas técnicas utiliza estatística bayesiana.
+
+A primeira análise envolve contagem de palavras. Cada autor utiliza mais algumas palavras a outras, dependendo do seu estilo.
+
+Hoje em dia, contar palavras é tarefa trivial para os computadores modernos. Na época em que o estudo estatístico foi feito (meados da década de 60, pelos pesquisadores Frederick Mosteller and David Wallace), isso envolveu uma legião de assistentes contando e separando as palavras.
+
+Para fins de exercício, vamos supor que Hamilton utilize a palavra “upon” mais do que Madison, nas proporções abaixo:
+
+Se o prior é de 50% para cada, e temos uma palavra “upon” no texto,
+
+O posterior saiu para um número bem maior, por conta de Madison utilizar pouquíssimo tal palavra.
+
+Agora, vamos supor que Hamilton utilize a palavra “by” metade das vezes do que Madison, nas proporções abaixo:
+
+E o texto tenha a palavra “by”.
+
+Vamos utilizar como prior o posterior calculado anteriormente,
+
+Note que a probabilidade de Hamilton decresceu, porque “by” é uma palavra utilizada mais por Madison. Porém, decresceu menos do que cresceu com o “upon”, porque esta última tem uma proporção de uso muito maior por Hamilton do que Madison.
+
+A autoria dos Federalist Papers não é apenas uma questão acadêmica; tem implicações importantes para a compreensão da formação dos Estados Unidos e das ideias que moldaram a Constituição. Saber quem escreveu quais artigos ajuda a contextualizar melhor os argumentos e as perspectivas apresentadas.
+
+Exercício: Resolvendo o Problema da Ferrari
+
+Como podemos resolver o problema da Ferrari?
+
+Vamos começar de onde paramos, na introdução do texto.
+
+Vamos estimar nosso prior de “Sim” em 1 chance em mil, ou 0,1%. Ou seja, o prior de “Não” é de 99,9%
+
+Vamos estimar a probabilidade geral, de uma pessoa qualquer (que não seja eu) pedir e conseguir, em 1 chance em 100, ou seja, 1%. O prior de “Não”, de forma equivalente, é de 99%. O raciocínio aqui é que uma supermodelo ou alguém muito bom de negociação em geral pode conseguir, ao passo que eu não possuo nenhum desses atributos...
+
+Digamos também que eu fiz um experimento e tomei um “Não”. Como fica o nosso posterior após esta ocasião?
+
+Prior de eu levar “Não”:
+
+Fiz um experimento e realmente tomei um “Não”. Minha nova evidência fica:
+
+= 1
+
+Agora, do texto sabemos que a chance de “Não” sendo outras pessoas que não eu, é de 99%.
+
+Colocando tudo
+
+Resulta em 99,901% de chance de tomar um Não, ou seja, a minha crença, que já era pouca, torna-se pior ainda.
+
+Exercício: Calleri, gênio ou bagre?
+
+Quer mais uma evidência de que somos todos bayesianos?
+
+Qual a probabilidade do Calleri fazer gol?
+
+O atacante Jonatan Calleri, do São Paulo F. C., está, no momento da escrita deste texto, sendo contestado por estar há 4 jogos sem fazer gols.
+
+
+![](images/image14.jpg)
+
+Figura  Jonatan Calleri
+
+Sempre que ele faz gol, a expectativa futura de gols aumenta, sempre que passa em branco, a expectativa diminui. Em pouquíssimo tempo, a torcida ou chama o jogador de gênio, ou de bagre forte!
+
+Suponha, a fim de exercício, que a média de gols dele é de 1 a 4 jogos. Portanto, o prior é de 25%:
+
+Suponha também que o time faça, em média, 40% de gols que não o do Calleri (afinal, o time tem outros artilheiros).
+
+Aí, ele fez um gol em um jogo,
+
+Vamos calcular o posterior, após um jogo com gol do Calleri:
+
+Ou seja, a confiança de que o Calleri é artilheiro aumenta, depois do gol.
+
+Agora, vejamos a situação contrária. Ele não faz gol, ou seja, passa em branco. Vamos chamar a ocorrência de “não gol” de “jejum”.
+
+Vamos usar o mesmo prior, só que o complemento. Se o prior para gol era de 25%, o de jejum é de 75%.
+
+(agora o prior é a chance de jejum do Calleri).
+
+O cálculo do jejum para o resto do time é:
+
+A seguir, a nova evidência é que o Calleri não fez gol no último jogo.
+
+Assim:
+
+Ou seja, a cada jogo que passa em branco, aumenta o posterior de jejum futuro.
+
+
+![](images/image31.jpg)
+
+Figura  O grande jogador após um jejum de gols
+
+É claro que a análise não é perfeita, já que não engloba inúmeras outras variáveis envolvidas em um jogo de verdade. O objetivo foi ilustrar a impaciência e cobrança depois de alguns jogos sem marcar, independente da média e todo histórico do jogador. De modo similar, alguns bons jogos em sequência podem fazer o jogador ficar marcado na memória do torcedor e com um posterior muito alto.
+
+Somos ou não todos bayesianos?
+
+Reflexão: Marés de sorte e loops de feedback
+
+O exemplo do jogador que fica sem marcar gols - e é visto como grosso  - mostra como alguns resultados podem gerar um loop de feedback negativo ou positivo. Menor expectativa de gols  -> menos oportunidades -> menos gols ainda.
+
+A mesma coisa na direção oposta – se, por algum acaso ele faz alguns em sequência, é visto como gênio -> maior expectativa  -> mais chances  -> mais gols.
+
+Principalmente em início de carreira, quando a pessoa é desconhecida, tais loops de feedback podem ser a diferença entre ele ou o concorrente ocupando a posição.
+
+Note que a pessoa é a mesma. No caso de uma empresa, essa soma de capacidades é o equivalente aos fundamentos da empresa.
+
+É a mesma situação da “ruína do apostador”. Uma sequência ruim pode tirar o jogador de cena, mesmo quando o valor esperado é positivo.
+
+Nicolau Maquiavel chamou de Virtú o somatório das nossas habilidades, e de Fortuna a a parte da sorte, do destino. Maquiavel comenta que o Príncipe deve ter ambos, Virtú e Fortuna.
+
+
+![](images/image40.jpg)
+
+Figura  Virtu e Fortuna em Maquiavel
+
+Podemos ter bastante Virtú, mesmo assim, a Fortuna deve sorrir para nós.
+
+Moeda viesada ou não – caso simples
+
+Queremos saber se uma moeda é viesada ou não, testando lançamentos.
+
+Se for moeda justa, a chance de dar coroa é de 50%.
+
+Se for moeda viesada, a chance de dar coroa é de 70%.
+
+Como fazer?
+
+Vamos definir alguns parâmetros iniciais.
+
+Primeiro, vamos definir probabilidades iniciais (prioris):
+
+A probabilidade inicial de a moeda ser justa .
+
+A probabilidade inicial de a moeda ser viesada  também é .
+
+Seja Cara dado por , e Coroa dado por .
+
+A seguir, definimos as probabilidades condicionais (verossimilhanças):
+
+A probabilidade de observar coroa dado que a moeda é justa  é de .
+
+A probabilidade de observar coroa dado que a moeda é viesada  é de  (assumindo que a moeda viesada favorece coroas nessa proporção).
+
+Calculamos a probabilidade total de observar uma coroa :
+
+Aplicamos o Teorema de Bayes para encontrar a probabilidade posterior:
+
+Portanto, após observar uma coroa, a nova probabilidade de que a moeda é viesada é aproximadamente . Isso é natural, visto que a moeda viesada tem mais chances de dar coroa, então é natural que suspeitemos.
+
+Vamos prosseguir, e supor que, no segundo lançamento, deu cara. Vamos continuar calculando a chance da moeda ser viesada.
+
+A probabilidade total de dar cara é:
+
+Colocando na fórmula
+
+Note que, ao dar coroa na primeira vez (que é a tendência da moeda viesada), a chance desta ser viesada aumenta. Na segunda tentativa, por ter dado cara, a chance da moeda ser viesada diminui.
+
+Podemos prosseguir no raciocínio e atualizar as probabilidades a cada nova informação.
+
+Teorema de Bayes para o caso contínuo
+
+O Teorema de Bayes para o caso contínuo é análogo ao caso discreto, porém com as ferramentas de cálculo correspondentes. Não será o foco deste módulo, será apenas ilustrativo.
+
+Para o caso discreto:
+
+Para o caso contínuo, a probabilidade P é substituída por uma função densidade de probabilidades f:
+
+Exercício: Moeda viesada ou não – caso contínuo
+
+Vamos resolver o mesmo problema, da moeda ser viesada ou não. Agora, vamos considerar uma infinidade de possibilidades para o viés – todos os números de 0 a 1.
+
+Seja o evento  o sucesso em um lançamento, quando dá cara na moeda.
+
+Seja  o viés da moeda. Exemplo,  que dizer que a moeda é justa, dá cara ou coroa a mesma quantidade. Já  quer dizer que a moeda dá cara 70% das vezes.
+
+Para o prior, vamos adotar a função , onde , como densidade de probabilidades. Ou seja, a princípio, o viés é desconhecido e pode ser qualquer número possível entre 0 e 1.
+
+Note que a integral da curva  no intervalo entre 0 e 1 dá 1, como devem ser as funções densidade de probabilidade.
+
+O gráfico da função é:
+
+
+![](images/image61.png)
+
+Figura 37 Densidade de probabilidades para f(p) =1
+
+Agora, imagine que tivemos sucesso em um experimento, ou seja, cara.
+
+Podemos calcular o posterior  com tal informação, utilizando a regra de Bayes.
+
+Note que estamos fazendo   pela própria definição do viés (p é a probabilidade de sucesso) e que estamos normalizando pela soma probabilidade de sucesso para todos os vieses possíveis (a integral).
+
+Calculando, temos:
+
+O gráfico abaixo mostra como fica a distribuição. Note a assimetria, por ter dado cara (sucesso), é mais provável que a moeda tenha viés para cara.
+
+
+![](images/image79.png)
+
+Figura 38 Densidade de probabilidades para f(p) =2p
+
+Agora, vamos supor que fizemos novo experimento, e deu coroa. Ou seja, fracasso.  Vamos utilizar o prior do exemplo acima.
+
+Note que a ordem não importa. Sucesso após fracasso ou o oposto resulta no mesmo resultado.
+
+
+![](images/image04.png)
+
+Figura 39 Densidade de probabilidades para f(p) =6p(1-p)
+
+Note a simetria. Como deu uma cara e uma coroa, é mais provável que a moeda seja justa (com p = 0,5) do que viesada para cara ou para coroa.
+
+Podemos prosseguir indefinidamente, atualizando os novos priors a partir de novas evidências. Porém, resolver integrais é trabalhoso, e podemos tentar uma abordagem computacional.
+
+Moeda viesada ou não – modelo em Python
+
+Vamos resolver o mesmo problema acima, mas com o auxílio de uma rotina computacional.
+
+import numpy as np
+
+import matplotlib.pyplot as plt
+
+n = 11
+
+#Gera vetor com n valores linearmente espaçados entre 0 e 1
+
+vies = np.linspace(0,1,n)
+
+#Cada viés, dado acima terá a mesma chance a princípio
+
+prior = np.ones(n)/n
+
+# Criar gráfico de barras
+
+plt.scatter(vies,prior)
+
+plt.xlabel("Viés")
+
+plt.ylabel("Probabilidade")
+
+plt.show()
+
+#O resultado dos vieses com igual probabilidade está mostrado a seguir
+
+
+![](images/image22.png)
+
+Figura  Vieses com igual probabilidade
+
+#Posterior após a primeira cara
+
+posteriorInt = vies*prior
+
+posterior = posteriorInt /posteriorInt.sum()
+
+plt.scatter(vies,posterior)
+
+plt.show()
+
+#O gráfico mostra que os vieses maiores de sucesso terão maior probabilidade dada a nova evidência de sucesso
+
+
+![](images/image41.png)
+
+Figura  Após a primeira cara
+
+#Atualiza o prior para ciclo seguinte
+
+prior  = posterior
+
+#Posterior após a coroa
+
+posteriorInt = (1-vies)*prior
+
+posterior = posteriorInt /posteriorInt.sum()
+
+plt.scatter(vies,posterior)
+
+plt.xlabel("Viés")
+
+plt.ylabel("Probabilidade")
+
+plt.show()
+
+#O gráfico mostra que, após uma cara e uma coroa, a maior probabilidade é o viés ser 0,5 – ou seja, é uma moeda justa. Porém, isso não descarta as demais probabilidades de vieses.
+
+
+![](images/image58.png)
+
+Figura  Após cara e coroa
+
+Note o que acontece se modificarmos o código para ter duas caras seguidas.
+
+
+![](images/image75.png)
+
+Figura  Duas caras seguidas
+
+De forma análoga, com duas coroas seguidas.
+
+
+![](images/image05.png)
+
+Figura  Duas coroas seguidas
+
+Podemos prosseguir esses testes indefinidamente, e atualizar as chances a cada nova evidência de cara ou coroa.
+
+Reflexão: Somos todos bayesianos – ou quase
+
+A estatística bayesiana tem uma notável similaridade com o pensamento humano.
+
+Nós não coletamos inúmeros dados da vida real antes de uma tomada de decisão. Nós partimos de pressupostos, da nossa visão de mundo, e vamos recalibrando conceitos com o surgimento de novas evidências.
+
+O ser humano navega bem neste mundo. São 300 mil anos da existência do Homo Sapiens, enquanto a Estatística tem, no máximo, mil anos, quando muito.
+
+Não vemos ninguém nas ruas fazendo testes de hipóteses para decidir o caminho a seguir, ou projetando intervalos de confiança para sobreviver no dia-a-dia. E, mesmo assim, sobrevivemos.
+
+Um pequeno exemplo. Morei por 8 anos no Rio de Janeiro. Sendo natural de São Paulo, as únicas informações que eu tinha sobre a capital fluminense era no noticiário criminoso... Na primeira vez que fui para lá, tinha o pressuposto de que era necessário tomar extrema precaução em qualquer esquina.
+
+Porém, dia após dia morando e trabalhando no Rio de Janeiro, o pressuposto inicial foi sendo recalibrado pelas novas evidências – até chegar à conclusão de que era uma cidade maravilhosa, com níveis de bandidagem semelhantes à de São Paulo ou de qualquer outra grande capital brasileira.
+
+Outro exemplo. Há uns 20 anos atrás, fiz uma compra em um site de e-commerce, e achei tudo muito limitado: a experiência, a dificuldade de pagamento e rastreamento do pacote. Fiquei com este prior por um bom tempo, até que, tempos depois, comecei a reutilizar o mesmo. A interface, disponibilidade e quantidade de produtos, tudo isso evolui tremendamente, e o posterior foi recalibrado pelas experiências recentes. O mesmo vale para o oposto: imagine um restaurante historicamente muito bom, porém, nas suas duas últimas visitas, ocorreram problemas. O seu posterior será reajustado para refletir o ocorrido.
+
+Há três erros em não adotar uma abordagem bayesiana.
+
+O primeiro é ser dogmático demais, a priori demais. Isso é estar fechado às próprias crenças e não dar margem à novas evidências.
+
+
+![](images/image23.png)
+
+Figura  Focando no prior
+
+O segundo erro é ser a posteriori demais, ou seja, querer sempre adotar uma abordagem puramente frequentista. Quando temos dados suficientes e um processo estável, ótimo, é a situação perfeita para esta abordagem. Porém, há casos em que não temos dados históricos suficientes e os processos mudam rapidamente. Para casos assim, é melhor ter alguma decisão do que nenhuma. A abordagem bayesiana, por combinar conhecimento prévio com novo conhecimento, é uma alternativa boa.
+
+
+![](images/image35.png)
+
+Figura  Não fique eternamente esperando por evidências suficientes
+
+O terceiro erro é o não combinar o objetivo e o subjetivo em um modelo que combine ambos os mundos. Sem a abordagem bayesiana, como o faríamos?
+
+
+![](images/image54.png)
+
+Figura  O posterior combina prior e evidências
+
+Outro ponto a se pensar é a necessidade constante de estar revisitando modelos e revendo nossas crenças. Normalmente, pensamos em algum trabalho estatístico como algo pontual, como no gráfico à esquerda: nada tínhamos, depois temos um modelo. No entanto, os modelos que funcionam devem ser revistos de tempos em tempos, evoluindo e se adaptando.
+
+
+![](images/image71.png)
+
+A abordagem bayesiana não é isenta de críticas, principalmente por ser subjetiva. Abordaremos o tema em tópico futuro.
+
+Reflexão: Tente e Erre
+
+Segue um trecho do livro “O Sinal e o Ruído”, de Nate Silver
+
+“Talvez este seja o princípio bayesiano de mais fácil aplicação: fazer muitas previsões.
+
+Você pode não querer apostar sua empresa ou os seus meios de vida, especialmente no começo, mas é a única maneira de acertar.
+
+O teorema de Bayes diz que devemos atualizar nossas previsões sempre que formos apresentados a novas informações. Uma versão menos literal dessa ideia é apenas experimentar e errar.
+
+Empresas como o Google não estão muito tempo no ‘país dos modelos’. Ao contrário, realizam milhares de experimentos todos os anos e testam ideias com clientes reais.”
+
+Reflexão. Não se engane: o problema nunca vem formulado!
+
+Dica quem trabalha com projetos analíticos. O problema nunca vem pronto!
+
+Perguntas como o objetivo, variáveis de decisão, restrições, e até a geração de valor do próprio trabalho, nunca estão prontas e devem ser respondidas pelo time de projeto.
+
+O cliente nunca sabe o que quer. O cliente no máximo tem uma ideia da onde quer chegar. Dificilmente vai saber o caminho das pedras – se soubesse, não precisaria da sua ajuda!
+
+Sabe aqueles livros da faculdade, aonde o problema vem todo formulado, com tabelas e números bonitinhos? Esqueça, isso nunca vai ocorrer! Garimpar e estimar os números faz parte do trabalho, é uma das etapas mais importantes. Criticar a consistência desses, fazer projeções e suposições sobre futuro incerto, adicionar medidas de risco – isso nunca virá pronto como na teoria! Montar o problema é a arte da modelagem!
+
+Além disso, não há a resposta correta no final do livro. Na vida real, talvez nunca saibamos a resposta correta.
+
+O grande pensador austríaco Peter Drucker dizia que é como se estivéssemos dançando ao redor da Fogueira da Verdade, eternamente girando em torno dela, sem saber exatamente como ela é. Não há tempo para aprender toda a verdade. Devemos entregar resultados hoje, com o que temos.
+
+
+![](images/image15.jpg)
+
+Figura  Dançando ao redor da fogueira da Verdade
+
+Dicas:
+
+Baseie-se fortemente nos dados, deixando transparente hipóteses e projeções auxiliares,
+
+Teste os cenários levantados contra o histórico,
+
+E, principalmente, trabalhe a muitas mãos – humildade para ouvir outras pessoas, pois cada qual tem uma visão da fogueira da verdade.
+
+Decisões devem ser tomadas, com informações que temos e suposições que fazemos, enquanto a vida vai passando!
+
+Críticas à estatística bayesiana
+
+A estatística bayesiana é uma ferramenta poderosa e amplamente utilizada, mas não está isenta de críticas. Vamos dar uma olhada nas principais:
+
+Subjetividade dos Priors: Uma das críticas mais comuns é a subjetividade na escolha das distribuições a priori. Diferentes pesquisadores podem escolher priors diferentes, levando a resultados distintos para o mesmo problema.
+
+Um prior incorreto levará a conclusões incorretas. É o típico “Garbage in, Garbage out”.
+
+
+![](images/image36.gif)
+
+Figura 49 Garbage In Garbage Out
+
+Interpretação e Comunicação: Os resultados bayesianos podem ser menos intuitivos para quem está acostumado com a estatística frequentista.
+
+Falta de Evidências Científicas: Como o prior deve ser estimado separadamente do resto do modelo, o método pode aceitar dados que não são baseados em métodos rigorosos.
+
+O curioso é que os pontos fracos são justamente simétricos aos pontos fortes. Priors bons, vindos por fontes outras que os dados do processo, vão dar uma vantagem competitiva a quem utilizar. Eventuais faltas de rigor científico mostram o lado pragmático desta abordagem, onde é necessário tomar decisões com poucas informações e pouco tempo.
+
+Por tudo isso, a estatística bayesiana é uma ferramenta perigosa (e também poderosa), pois mistura conhecimento subjetivo com métodos quantitativos.
+
+O Algoritmo Naive Bayes
+
+O Naive Bayes é um algoritmo de classificação baseado no Teorema de Bayes, que assume que as características são independentes entre si.
+
+Já vimos anteriormente a modelagem do filtro de spam, para classificar por palavras-chave como “Ganhe dinheiro”.
+
+Dando um passo além, há diversas outras palavras-chave possíveis: “Imperdível”, “Oportunidade única”. Como combinar mais de uma palavra para calcular a probabilidade?
+
+A rigor, deveríamos também saber a intersecção entre os eventos. Além de saber a probabilidade individual de “Ganhe dinheiro” e “Imperdível” aparecerem sozinhos, contar quantas vezes ambos aparecem.
+
+O “naive” (ingênuo) vem da suposição de que todas as características são independentes umas das outras, o que raramente é verdade na prática, mas simplifica muito os cálculos.
+
+Em termos matemáticos, a pressuposição de independência indica que:
+
+Vantagens
+
+Simplicidade e eficiência
+
+Funciona bem com grandes conjuntos de dados
+
+Requer menos dados de treinamento
+
+Desvantagens
+
+A suposição de independência raramente é verdadeira
+
+Pode não funcionar bem com características altamente correlacionadas
+
+Exemplo.
+
+Suponha que temos os seguintes dados de treinamento:
+
+100 e-mails no total.
+
+40 e-mails são “spam” e 60 são “não spam”.
+
+A palavra “promoção” aparece em 30 e-mails “spam” e 10 e-mails “não spam”.
+
+A palavra “grátis” aparece em 25 e-mails “spam” e 5 e-mails “não spam”.
+
+As probabilidades são:
+
+Usando o Teorema de Bayes para calcular a probabilidade de um e-mail novo ser spam, dado que tem tanto a palavra “promoção” quanto “grátis”.
+
+Agora vamos utilizar o posterior recém obtido como prior para a próxima palavra.
+
+Porque um algoritmo “Bayes não naive” é complicado?
+
+Um adendo à discussão do Naive Bayes. Qual seria a alternativa completa?
+
+Relembrando, o Naive Bayes assume independência dos eventos, ou seja:
+
+E o “naive” quer dizer “ingênuo”, e realmente é uma suposição que pode não se cumprir.
+
+Para o caso com dois eventos, é muito simples, e podemos ir crescendo as variáveis sem grande impacto:
+
+O problema de utilizar  ao invés de  é que precisaríamos da intersecção no nosso banco de dados de todos esses eventos, e isso pode diminuir muito ou até inviabilizar nossa análise, por termos pouquíssimos dados combinando tudo isso.
+
+Por exemplo, no caso dos spams, teríamos que ter casos simultaneamente com “Imperdível”, “Oportunidade única”, “Dinheiro” e “Promoção” classificados ou não como spam, para poder fazer essa conta – e o mesmo para todas as combinações dessas palavras chave.
+
+O erro potencial em fragmentar os dados que temos é potencialmente maior do que o erro em fazer uma análise mais agregada. Saber em que ponto agregar e fragmentar é um dos pontos em que reside a Arte da Modelagem.
+
+Exercício computacional Naive Bayes
+
+Vamos fazer um pequeno exercício. Imagine que tenho uma base de e-mails dada pelo código abaixo, com os seguintes campos:
+
+“Item”: Número sequencial do registro
+
+“Verificado”: Se o remetente é confiável (1), ou não (0)
+
+“TemImperdivel”: Se a palavra “Imperdível” aparece no corpo do e-mail
+
+“Spam”: Se o e-mail é spam (1) ou não (0)
+
+import pandas as pd
+
+#Dados a serem utilizados
+
+dfBase = pd.DataFrame({
+
+'Item': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+
+'Verificado': [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1],
+
+'TemImperdivel': [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+
+'Spam': [1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0]
+
+})
+
+print(dfBase)
+
+#Definição do teorema de Bayes
+
+def bayes_theorem(prior_A, prob_B_given_A, prob_B_notA):
+
+"""
+
+Calcula a probabilidade de A dado B usando o Teorema de Bayes.
+
+Parâmetros:
+
+prior_A - P(A) - A probabilidade a priori de A.
+
+prob_B_given_A - P(B|A) A probabilidade de B dado A.
+
+prob_B_notA - P(B|~A) - A probabilidade de B dados não A.
+
+Retorna:
+
+float: A probabilidade de A dado B.
+
+"""
+
+return (prob_B_given_A * prior_A) / (prob_B_given_A * prior_A + prob_B_notA * (1-prior_A))
+
+print("---")
+
+total = len(dfBase['Item'])
+
+print(f'Total: {total}')
+
+print("---")
+
+#Quantidade de emails Spam
+
+#Para filtrar somente o spam, podemos fazer o seguinte
+
+#Como sabemos que o spam é onde a coluna Base é igual a 1, podemos colocar dfBase['Spam']==1 como critério de filtro
+
+base_spam =dfBase[dfBase['Spam']==1]
+
+N_spam = len(base_spam)
+
+print(f"E-mails que são spam {N_spam}")
+
+#Quantidade de emails NÃO Spam: mesma coisa, mas com 0 no campo Spam
+
+base_naospam = len(dfBase[dfBase['Spam']==0])
+
+print(f"E-mails que NÃO são spam {base_naospam }")
+
+#Quantidade de emails com "Imperdivel" que são spam
+
+N_imperdivel_spam = len(dfBase[(dfBase['TemImperdivel']==1) & (dfBase['Spam']==1)])
+
+print(f"E-mails com Imperdivel que são spam {N_imperdivel_spam }")
+
+#Quantidade de emails com "Imperdivel" que NÃO são spam
+
+N_imperdivel_notspam = len(dfBase[(dfBase['TemImperdivel']==1) & (dfBase['Spam']==0)])
+
+print(f"E-mails com Imperdivel que NÃO são spam {N_imperdivel_spam }")
+
+prior = N_spam/total
+
+print(f'Prior: {100*prior:.1f}%')
+
+prob_imperdivel_given_spam =N_imperdivel_spam/N_spam
+
+prob_imperdivel_given_notspam =N_imperdivel_notspam/base_naospam
+
+prob_spam_given_imperdivel = bayes_theorem(prior,prob_imperdivel_given_spam,prob_imperdivel_given_notspam)
+
+print(f"Posterior após um caso de Imperdível {100*prob_spam_given_imperdivel:.1f}%")
+
+print("---")
+
+#Note que o posterior é muito semelhante ao prior, porque parece que o "Imperdível" não é um bom separador
+
+#Vamos refazer a análise, considerando apenas quem tem Verificado==0
+
+#Porque tem está verificado não é considerado spam
+
+#Considerando apenas e-mails não verificados
+
+df_emailsNaoVer = dfBase[dfBase['Verificado']==0]
+
+total_emailsNaoVer = len(df_emailsNaoVer['Item'])
+
+print(f'Total e-mails não verificados {total_emailsNaoVer}')
+
+print("---")
+
+#Quantidade de emails Spam
+
+N_spamNaoVer = len(df_emailsNaoVer[df_emailsNaoVer['Spam']==1])
+
+print(f"E-mails que são spam no NÃO verificados {N_spamNaoVer}")
+
+#Quantidade de emails NÃO Spam
+
+N_naospamNaoVer = len(df_emailsNaoVer[df_emailsNaoVer['Spam']==0])
+
+print(f"E-mails que NÃO são spam no NÃO verificados {N_naospamNaoVer}")
+
+print("---")
+
+#Quantidade de emails com "Imperdível" que são spam no NÃO verificado
+
+N_promo_spamNaoVer = len(df_emailsNaoVer[(df_emailsNaoVer['TemImperdivel']==1) & (df_emailsNaoVer['Spam']==1)])
+
+print(f"E-mails com Imperdível que são spam {N_promo_spamNaoVer}")
+
+#Quantidade de emails com "Imperdível" que NÃO são spam no NÃO verificado
+
+N_promo_naospamNaoVer = len(df_emailsNaoVer[(df_emailsNaoVer['TemImperdivel']==1) & (df_emailsNaoVer['Spam']==0)])
+
+print(f"E-mails com Imperdível que NÃO são spam NÃO verificado {N_promo_naospamNaoVer}")
+
+prior = N_spamNaoVer/total_emailsNaoVer
+
+prob_promo_given_spamNaoVer =N_promo_spamNaoVer/N_spamNaoVer
+
+prob_promo_given_notspamNaoVer =N_promo_naospamNaoVer/N_naospamNaoVer
+
+prob_spam_given_promoNaoVer = bayes_theorem(prior,prob_promo_given_spamNaoVer,prob_promo_given_notspamNaoVer)
+
+print(f"Posterior após um caso de promocao no nao verificado {100*prob_spam_given_promoNaoVer:.1f}%")
+
+print("---")
+
+Resultados abaixo:
+
+
+![](images/image51.png)
+
+Note que, se considerarmos todos os e-mails, o posterior vai ser muito próximo ao prior, porque há uma quantidade relevante de e-mails verificados que têm a palavra “Imperdível”.
+
+Quando filtramos o uso apenas para os e-mails não verificados, vemos que o posterior é bastante mais relevante.
+

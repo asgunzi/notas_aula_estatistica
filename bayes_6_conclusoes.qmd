@@ -1,0 +1,80 @@
+## Conclusões
+
+A principal mensagem deste módulo é que há muito mais no mundo real do que é possível ser capturado por modelos teóricos perfeitos.
+
+Na estatística bayesiana, a probabilidade é vista como um grau de crença ou confiança em um evento, que pode ser atualizado com novas evidências. Já na frequentista, a probabilidade é vista como a frequência relativa de um evento em um grande número de experimentos repetidos  - implicitamente, há a assunção de que o processo não vai mudar, e que mais amostragens vão se aproximar do valor real que queremos descobrir.
+
+Arsenal de técnicas
+
+Tenha em mente que a Estatística, seja a tradicional, seja a bayesiana, é apenas uma ferramenta do arsenal que o analista deve ter à disposição, para auxílio à tomada de decisão.
+
+Diz o ditado popular, “Para quem só sabe usar martelo, todo problema é um prego”. Quanto mais ferramentas e pontos de vistas diferentes dominarmos, melhor.
+
+É possível fazer uma analogia entre apenas dirigir um carro x saber a mecânica por dentro dele. Podemos apenas dirigir o carro, mas é muito melhor quando conseguimos abrir o capô e entender minimamente o que ocorre. Quando conhecemos a mecânica, dá para saber que o barulho é no motor, dá para saber quando o mecânico está enrolando a gente. Da mesma forma, quanto maior nosso arsenal de ferramentas, melhor.
+
+
+![](images/image85.png)
+
+Figura  Analogia entre dirigir carro x conhecer a mecânica dele
+
+E, como toda ferramenta, ela não é um fim em si mesma. Não se atenha à eterna disputa entre frequentistas e bayesianos. Use a técnica que for mais apropriada ao problema em questão.
+
+Segue uma tabela resumo com os principais pontos.
+
+A distinção acima lembra a que o já citado Nassim Taleb faz entre Extremistão e Mediocristão.
+
+Mediocristão: Domínio onde os eventos são geralmente medianos, com poucas variações extremas. Por exemplo, altura e peso humanos se enquadram nesta categoria. Adicionar a pessoa mais alta ou mais pesada a um grupo não altera significativamente a média do grupo. Processos constantes, com poucas mudanças, onde o futuro será semelhante ao passado, se enquadram nesta.
+
+Extremistão: Em contraste, este domínio é caracterizado por eventos raros, mas extremos, que podem afetar drasticamente o resultado geral. Exemplos incluem a distribuição de riqueza e vendas de livros. Por exemplo, adicionar um bilionário como Bill Gates a um grupo de pessoas com rendas médias distorceria enormemente a riqueza total do grupo. Eventos que nunca ocorreram. Processos mutantes, incertos, onde o futuro pode não ser semelhante ao passado se enquadram nesta.
+
+Os pontos fracos da abordagem bayesiana são basicamente os mesmos pontos fortes.
+
+Por ser subjetivo, não há maneira precisa de obter os priors, e duas pessoas diferentes podem chegar a conclusões diferentes utilizando o mesmo método.
+
+Priors
+
+Não há método absoluto, se você busca isso, não é aqui que encontrará.
+
+Os priors e aplicação das ideias aqui dependem de cada um, são subjetivos por natureza – é a potência do indivíduo que diferenciará a aplicação.
+
+Conseguimos imitar um George Soros? É claro que não. Seria como ler um livro sobre o Ronaldinho Gaúcho e querer ser igual. Há habilidades inimitáveis. O que devemos descobrir é como explorar ao máximo o nosso potencial, com o auxílio das ferramentas em questão. Colocar mais uma ferramenta em nosso arsenal de conhecimentos para navegar na vida.
+
+Assuma que vivemos num mundo que não conhecemos, e que nunca vamos conhecer completamente, quanto mais capturar tudo em dados tratáveis estatisticamente! Temos que navegar com informação incompleta, processos que mudam, ambientes turbulentos; e as decisões devem ser tomadas!
+
+Não se prenda a priors desprezando evidências, nem fique eternamente esperando por histórico de dados. Una o subjetivo e o objetivo através dos métodos descritos aqui.
+
+Número de Shannon
+
+O Número de Shannon, atribuído ao pai da Teoria da Informação Claude Shannon, calcula o número de jogadas possíveis no xadrez em 10^120.
+
+Há mais possibilidades de jogos no xadrez do que átomos no universo.
+
+
+![](images/image33.png)
+
+Figura  Número de Shannon
+
+Isso para um jogo finito e controlável como o xadrez.
+
+Imagine para a vida, quantas jogadas são possíveis dentre infinitos movimentos.
+
+Podemos aprender conceitos gerais e padrões, mas não decorar cada jogo. Conceitos como controlar o centro, formação de peões, etc.
+
+A aplicação particular das ferramentas depende apenas de você!
+
+A inferência bayesiana é extremamente mais próxima ao mundo real do que a estatística clássica. Ninguém consegue prever o futuro, somente conseguimos fazer inferências com algum grau de possibilidade. Os dados que temos não representam toda a realidade, e sim, apenas uma pequena parte mensurável desta. Mudamos nossas crenças de acordo com novas evidências que surgem. Para tudo o que é importante, há uma parte subjetiva, incapturável por dados e modelos, sendo tal subjetividade tão criticada pelos puristas teóricos. Eventos que nunca ocorreram no passado, portanto sem base histórica alguma, podem vir a ocorrer no futuro.
+
+O que farei de diferente?
+
+Como um bom bayesiano, não confie totalmente nos dados. Faça entrevistas, entenda bem o processo. Colabore muito com outros profissionais
+
+Também não entre em jogos com valor esperado negativo. Se não tiver ou não souber o valor esperado, calcule, mesmo que de forma estimada. Só entre se tiver uma vantagem, um edge. Mesmo assim, não aposte tudo, deixe uma parte em segurança.
+
+Métodos bayesianos são muito pragmáticos: quando há poucos dados, processo mutante ou pouco tempo para conseguir coleta de grande quantidade de informações, mas a decisão deve ser tomada assim mesmo, com os dados que tivermos.
+
+Já os métodos frequentistas são mais científicos: quando há muitos dados à disposição, num processo já maduro e onde os dados coletados correspondam às informações necessárias para a tomada de decisão.
+
+De qualquer forma, é uma abordagem prática, possível de ser utilizada no cotidiano, e cada vez mais presente em decisões no mundo todo.
+
+Tenha em seu arsenal de frameworks a estatística bayesiana.
+

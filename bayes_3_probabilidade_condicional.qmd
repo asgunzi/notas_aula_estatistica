@@ -1,0 +1,504 @@
+## Probabilidade Condicional e Teorema de Bayes
+
+Probabilidade condicional
+
+A probabilidade condicional se refere à probabilidade de um evento ocorrer, dado que outro evento já ocorreu. Em termos matemáticos, a probabilidade condicional de um evento A dado que um evento B já ocorreu é denotada por P(A|B).
+
+A fórmula para calcular a probabilidade condicional é:
+
+O termo  indica a intersecção de A e B, ou seja, quando ambos os eventos ocorrem ao mesmo tempo.
+
+
+![](images/image48.png)
+
+Figura  Diagrama de Venn
+
+Outra forma de escrever:
+
+Exemplo. Lançamento de Dados.
+
+Suponha que você lance um dado justo de seis faces. Qual é a probabilidade de obter um número par, dado que o número obtido é maior que 3?
+
+O evento A é o número ser par, e o evento B é ele ser maior do que 3.
+
+Números pares: 2, 4, 6.
+
+Números maiores que 3: 4, 5, 6.
+
+Números pares e maiores que 3 (ou seja, a intersecção): 4 e 6, ou seja, 2 possibilidades dentre as 6 possíveis.
+
+Então,
+
+Exemplo. Cartas de Baralho.
+
+Qual é a probabilidade de tirar uma carta de espadas, dado que a carta tirada é preta (evento B)?
+
+Evento A - carta de espadas: 13 de 52
+
+Evento B - carta pretas: 26 de 52 (sendo 13 de espadas e 13 de paus)
+
+Cartas pretas e de espadas: 13.
+
+Então:
+
+O Teorema de Bayes
+
+O teorema de Bayes é a base da filosofia bayesiana. Ele descreve como atualizar a probabilidade de uma hipótese à medida que novas evidências são obtidas. A fórmula é:
+
+A regra de Bayes é uma dessas que é bem chata de decorar, confusa, e ninguém sabe muito bem para que serve.
+
+Também é chamada de “probabilidade inversa”, ou “probabilidade das causas”, por conta de resultar em  a partir de .
+
+Quando temos apenas dois eventos,  e “não ” (representado por ), temos:
+
+Assim, podemos reescrever da seguinte forma:
+
+Uma forma de visualizar o resultado está mostrada abaixo.
+
+Começamos de uma partição, que divide o espaço em  e , de modo a preenchê-lo totalmente.
+
+
+![](images/image65.png)
+
+Figura  A e ~A
+
+Nisso temos o evento , que pode ter interseção com  e .
+
+
+![](images/image83.png)
+
+Figura  Interseção
+
+A interseção de  com  e   é dada abaixo.
+
+
+![](images/image12.png)
+
+Figura  Interseção
+
+Uma forma de deduzir a regra de Bayes é lembrar que:
+
+De forma equivalente:
+
+Ou seja:
+
+Portanto:
+
+Exercício: Gavetas com meias
+
+Eu tenho duas gavetas. A primeira tem 10 meias marrons e 5 meias vermelhas. A segunda tem 8 meias marrons e 6 vermelhas.
+
+Eu tiro uma meia de uma das gavetas, e verifico que ela é marrom. Porém, não lembro de qual gaveta era. Pergunta: qual a probabilidade da meia ser da primeira gaveta, sendo que ela é marrom?
+
+Vamos chamar G1 o evento gaveta 1, G2 a gaveta 2, M marrom e V vermelho,  e assumir que há igual chance de qualquer das gavetas ser escolhida.
+
+Probabilidade de escolher a primeira gaveta:
+
+Probabilidade de escolher a segunda gaveta:
+
+Probabilidade condicional de tirar uma meia marrom da primeira gaveta:
+
+Probabilidade condicional de tirar uma meia marrom da segunda gaveta:
+
+Há um total de 10 + 8 = 18 meias marrons de um total de 29.
+
+Agora, aplicando o Teorema de Bayes para encontrar a probabilidade de que a meia marrom seja da primeira gaveta
+
+Ou seja
+
+Podemos fazer um pequeno experimento computacional, para simular a situação acima e ilustrar o conceito de maneira computacional.
+
+import random
+
+resultados =[]
+
+#Faço 1000 sorteios
+
+for i in range(1000):
+
+#Sorteio uma gaveta
+
+#Python é base 0, então 0 é a primeira gaveta, 1 a segunda
+
+num_gaveta = random.randint(0, 1)
+
+print(num_gaveta)
+
+if num_gaveta == 0:
+
+#Primeira gaveta 10 marrons e 5 vermelhas
+
+#Probabilidade de 10/15 de ser marrom
+
+# Imagine que cada meia é numerada de 1 a 15 e as 10 primeiras sejam marrons
+
+#sorteia um número entre 0 e 1
+
+sorteio = random.random()
+
+if sorteio < 10/15:
+
+#Se o sorteio foi menor do que o limiar, guardo o número da gaveta
+
+resultados.append(0)
+
+#Senão, desconsidero o resultado, afinal é dado que peguei uma meia marrom
+
+else:
+
+#Segunda gaveta 8 marrons e 6 vermelhas
+
+#Probabilidade de 8/14 de ser marrom
+
+#sorteia um número entre 0 e 1
+
+sorteio = random.random()
+
+if sorteio < 8/14:
+
+#Se o sorteio foi menor do que o limiar, guardo o número da gaveta
+
+resultados.append(1)
+
+#Senão, desconsidero o resultado
+
+#Visualizo os primeiros 10 resultados
+
+print(resultados[:10])
+
+#Conto quantidade de vezes saiu da gaveta 1:
+
+n_zeros = resultados.count(0)
+
+n_uns = resultados.count(1)
+
+print(f"Probabilidade da primeira gaveta: {n_zeros/(n_zeros+n_uns):.3f}")
+
+Ao rodar a rotina diversas vezes, vamos verificar que o resultado orbita em torno do valor teórico encontrado anteriormente (53,85%). Não vai ser exatamente igual, por ser um experimento numérico – e quando você rodar, vai dar um valor diferente também. Seria igual no valor esperado, ou seja, com um número infinitos de simulações.
+
+
+![](images/image30.png)
+
+
+![](images/image47.png)
+
+Visualização do Teorema de Bayes
+
+Há uma forma simples de visualizar o teorema de Bayes.
+
+Se na primeira gaveta há 10 meias marrons de um total de 15, a chance de tirar uma marrom é de 66,6%. Fazendo o mesmo raciocínio na segunda, 57,1% de chance de ser marrom. E há igual chance de ser da primeira gaveta ou da segunda.
+
+
+![](images/image56.png)
+
+Figura  Gavetas e meias
+
+Como sabemos que a meia escolhida foi marrom, é como se as outras opções fossem “eliminadas”, ficando apenas com as opções possíveis de marrom.
+
+
+![](images/image78.png)
+
+Figura  - Apenas marrons
+
+As chances de ser da primeira gaveta são proporcionais 66,6% sobre o total, que é a soma de 66,6% e 57,1%.
+
+Portanto, probabilidade da primeira gaveta:
+
+Exercício: As urnas de bolinhas
+
+Tenho 3 urnas. A primeira tem 10 bolinhas verdes. A segunda e terceira urna têm ambas 9 bolinhas brancas e uma verde.
+
+Escolho uma urna ao acaso, e sorteio uma bolinha. Vejo que sorteei uma bolinha verde. Quero sortear mais uma bolinha da mesma urna. Qual a probabilidade desta ser verde também?
+
+Resposta: a segunda bolinha ser verde equivale a ter sorteado a primeira urna, que tem apenas bolinhas verdes. Utilizando a regra de Bayes:
+
+Exercício: Falsos positivos em mamografia
+
+Em 2009, uma agência de saúde americana recomendou algo contra a intuição: que mulheres na faixa de 40 anos não fizessem exame de mamografia anualmente, e sim, a cada 2 anos.
+
+O exame parece ter alta eficiência: se a mulher tem câncer de mama, o exame dá positivo em 80% dos casos. Se ela não tem câncer, dá falso positivo em 10% dos casos.
+
+Segundo estatísticas americanas, câncer de mama atinge 0,4% das mulheres nesta faixa etária.
+
+
+![](images/image20.png)
+
+Figura  Tabela de probabilidades
+
+Nota: Chama-se “verdadeiro positivo” quando o exame dá positivo e a pessoa realmente tem câncer  - no caso acima, seria o valor 80%. Chama-se “verdadeiro negativo” quando o exame dá negativo e a pessoa realmente não tem câncer  - no caso acima, seria o valor 90%.
+
+Como explicar tal decisão? Via a regra de Bayes.
+
+Vamos ilustrar de forma numérica.
+
+De 10.000 mulheres, 40 têm, em média, e 9960 não.
+
+Fazendo as contas e jogando tais informações na tabela:
+
+
+![](images/image57.png)
+
+Figura  Tabela com valores esperados
+
+Ou seja, se forem feitos 10.000 exames, 1.028 darão positivo, na média.
+
+O número de falsos positivos é extremamente maior do que o de verdadeiros positivos.
+
+Ou seja, dos 1028 positivos, apenas 32 são realmente casos de câncer.
+
+Resolvendo pela regra de Bayes:
+
+Evento A: Ter câncer
+
+Evento B: Dar positivo no exame
+
+Probab. de ter câncer, dado que o exame deu positivo = prob. do exame dar positivo dado que tem câncer de verdade x prob de ter câncer de verdade / prob da mamografia dar positivo.
+
+Isso dá
+
+Mesmo se o seu exame deu positivo, há apenas uma chance de 32/1028 ~ 3% de ser câncer de mama de verdade.
+
+Como os malefícios (preocupação, necessidade de realizar exames adicionais) eram muito superiores aos benefícios, justifica-se a recomendação citada, de fazer o exame a cada 2 anos.
+
+Exercício: A moeda com duas caras
+
+Eu tenho três moedas. A primeira tem cara dos dois lados, a segunda tem cara num lado e coroa do outro, e a terceira tem coroa dos dois lados.
+
+
+![](images/image03.jpg)
+
+Figura  Cara ou coroa
+
+Digamos que eu tenha colocado as três moedas numa cartola e sorteado uma das moedas.
+
+Eu vejo que a moeda sorteada tem cara – e só dá para ver este lado da moeda.
+
+Qual a probabilidade do outro lado da moeda sorteada ser cara também?
+
+Resposta:
+
+Para resolver esse problema, podemos usar o Teorema de Bayes para probabilidades condicionais.
+
+Seja:
+ – Evento de escolher a primeira moeda (cara-cara)
+ – Evento de escolher a segunda moeda (cara-coroa)
+ – Evento de escolher a terceira moeda (coroa-coroa)
+
+A probabilidade de escolher qualquer moeda é a mesma:
+
+(prob. de escolher a primeira moeda)
+ (prob. de escolher a segunda moeda)
+ (prob. de escolher a terceira moeda)
+
+Agora, o evento  é a moeda sorteada ter cara em um dos lados. Dado que sabemos que o lado sorteado é cara, isso significa que só podem ser as moedas  ou.
+
+Então:
+  (probabilidade de sair cara se escolhermos a primeira moeda)
+ (probabilidade de sair cara se escolhermos a segunda moeda)
+
+(probabilidade de sair cara se escolhermos a terceira moeda)
+
+Como calcular a probabilidade total de dar cara, ?
+
+Calculando:
+
+Agora, podemos calcular a probabilidade desejada usando o Teorema de Bayes.
+
+Vamos chamar de  a outra face ser cara, e  a observação de que a primeira face observada é cara.
+
+Só há uma moeda que dá cara na primeira e na outra face, que é a primeira moeda. A chance de escolher a primeira moeda é . E daí decorre que , porque estamos pedindo a chance de dar cara na outra face quando as duas são cara.
+
+Portanto:
+
+Então, a probabilidade de o outro lado da moeda ser cara também, dado que o lado sorteado é cara, é igual a 2/3.
+
+Exercício: O Puzzle das Areias coloridas
+
+Estive a passear numa das belas praias do Nordeste brasileiro, onde pensei num puzzle.
+
+
+![](images/image21.jpg)
+
+Figura  Praia linda
+
+Suponha que a praia tenha dois tipos de areia: azul e rosa. E eu tenho uma quantidade infinita de baldes de mesmo tamanho.
+
+Preencho o primeiro balde com 1/2 de areia azul e 1/2 de areia rosa.
+
+Nos baldes seguintes, vou dividindo a quantidade de areia rosa pela metade.
+
+Assim, o segundo balde terá 3/4 de areia azul e 1/4 de areia rosa.
+
+O terceiro balde terá 7/8 de areia azul e 1/8 de areia rosa.
+
+O quarto balde terá 15/16 de areia azul e 1/16 de areia rosa.
+
+E assim sucessivamente, ad infinitum.
+
+Suponha que a minha esposa, que também estava na viagem, escolheu um balde qualquer e pegou um punhado de areia rosa.
+
+Qual a probabilidade do balde escolhido ser aquele que preenchi primeiro?
+
+Resposta:
+
+Como os baldes são iguais, todos têm a mesma chance de serem escolhidos.
+
+A quantidade total de areia rosa será igual a 1/2 + 1/4 + 1/8 + 1/16 + ...
+
+
+![](images/image49.png)
+
+Figura  - Baldes
+
+Esta série é uma progressão geométrica, cuja soma é igual a 1.
+
+É possível provar que a soma é igual a 1 de três formas:
+
+a) Fórmula da PG: S = a1/(1-q), onde q é razão (1/2) e a1 é o termo inicial (1/2 também).
+
+b) Numericamente: crie a série numa linguagem qualquer ou no Excel, some e veja que a contribuição de cada termo será cada vez menor, e que a soma tende a 1.
+
+x=0
+
+for i in range(1,50):
+
+x+= 1/(2**i)
+
+print(x)
+
+Com 50 termos, a soma resulta em:
+
+
+![](images/image70.png)
+
+c) Há uma bela prova visual desta soma, reproduzida abaixo.
+
+
+![](images/image88.jpg)
+
+Figura  - Prova visual da soma 1/2 + 1/4 + ... =1
+
+Observe, na prova visual, que cada retângulo é proporcional a um termo da série: o primeiro retângulo em metade da área do quadrado, o segundo tem um quarto, o terceiro tem metade de um quarto, ou seja, um oitavo, e assim sucessivamente.
+
+Portanto, a probabilidade de escolher um balde específico, dado que pegou um punhado de areia rosa, é proporcional à quantidade de areia rosa nesse balde.
+
+Então :
+
+P(Balde1) = (1/2)/1 = 1/2.
+
+Exercício: 101 urnas
+
+Tenho 101 urnas, cada urna com 100 bolas. 100 delas têm 99 bolas brancas e uma bola azul. Já a urna número 101 tem 100 bolas azuis.
+
+Peguei uma das urnas, e sorteei uma bola azul, sem reposição. A seguir, faço um novo sorteio com a mesma urna. Qual a chance da segunda bola ser azul também?
+
+Resposta:
+
+A chance de escolher a Urna 1 é mesma e igual a todas as outras. Como temos 101 urnas:
+
+Já a chance de obter uma bola azul em cada urna é dada pelo enunciado. Para todas as urnas, tenho apenas uma bola azul em 100. Somente para a urna 101 que as 100 bolas são azuis.
+
+A pergunta pode ser reinterpretada como a chance de ter tirado alguma  de 1 até 100 ou a , dado que a bola é Azul. Se eu souber que tirei uma urna até 100, sei que a segunda bola será branca. Se eu souber que tirei a urna 101, sei que a segunda bola será azul.
+
+Utilizando a regra de Bayes:
+
+A probabilidade total de tirar uma bola azul é dada por
+
+Temos 50% de sortear a segunda bola azul, dado que a primeira é azul.
+
+Vamos simular a situação acima, no próximo tópico.
+
+Teste computacional em Python: 101 urnas
+
+Para muita gente fica o resultado fica mais palpável quando é possível simular e ver o resultado. Vamos ilustrar o problema das 101 urnas com uma rotina.
+
+import random
+
+urnas = 101
+
+resultado =[]
+
+#Vamos fazer N sorteios
+
+for _ in range(10000):
+
+#sorteia uma urna
+
+ur = random.randint(1, 101)
+
+#Dada a urna, sorteia uma bola de 1 a 100
+
+bola =random.randint(1, 100)
+
+if ur <=100:
+
+#Se a urna for menor igual a 100
+
+#Vamos chamar a bola azul de bola 1
+
+#Se a bola é azul, a gente salva o resultado da urna escolhida, e partimos para o próximo sorteio
+
+if bola ==1:
+
+resultado.append(ur)
+
+#Atenção: se a bola não for azul, não vamos salvar o resultado. Vamos ignorar o experimento, porque o enunciado diz que a bola sorteada foi azul.
+
+else:
+
+#Se a urna 101 for sorteada, todas bolas serão azuis, então não temos necessidade de sortear a bola. Salvamos o resultado.
+
+resultado.append(ur)
+
+#Após os experimentos, vamos contar o número de vezes que a urna 101 apareceu e quantas vezes as demais apareceram
+
+print("Total de vezes que a bola azul foi sorteada:", len(resultado))
+
+print("Total de vezes que tivemos Urna 101:", resultado.count(101))
+
+print(f"Proporção da Urna 101: {resultado.count(101)/len(resultado)}")
+
+Seguem alguns prints de resultados. Note como o resultado orbita em torno de 0,5.
+
+
+![](images/image13.png)
+
+
+![](images/image34.png)
+
+Exercício: Sistemas de segurança
+
+Uma empresa de segurança oferece três tipos de serviços de proteção de sistemas: A, B e C. A probabilidade de um sistema ser atacado varia conforme o serviço contratado. Os dados sobre a frequência de ataques são os seguintes:
+
+Serviço A: 10% dos sistemas são atacados.
+
+Serviço B: 5% dos sistemas são atacados.
+
+Serviço C: 1% dos sistemas são atacados.
+
+Suponha que 50% dos clientes utilizam o Serviço A, 30% utilizam o Serviço B e 20% utilizam o Serviço C.
+
+Agora, um sistema foi atacado e não se sabe qual serviço de proteção ele utiliza. Com base nas informações disponíveis, seu objetivo é calcular a probabilidade de que o sistema atacado estivesse sob o Serviço C.
+
+Seja T o evento de ataque.
+
+Informações:
+
+Probabilidade de um sistema ser atacado com o Serviço A:
+
+Probabilidade de um sistema ser atacado com o Serviço B:
+
+Probabilidade de um sistema ser atacado com o Serviço C:
+
+Probabilidade de um cliente utilizar o Serviço A:
+
+Probabilidade de um cliente utilizar o Serviço B:
+
+Probabilidade de um cliente utilizar o Serviço C:
+
+Pergunta:
+
+Usando o teorema de Bayes, calcule a probabilidade de que o sistema atacado estivesse utilizando o Serviço C, dado que ele foi atacado, ou seja,
+
+Colocando os fatores na equação:
+

@@ -15,6 +15,16 @@ website:
     contents:
         - href: index.qmd
           text: Home
+        - section: "Estatística Bayesiana"
+          contents:
+            - href: bayes_1_introducao.qmd
+            - href: bayes_2_revisao_probabilidades.qmd
+            - href: bayes_3_probabilidade_condicional.qmd
+            - href: bayes_4_inferencia_bayesiana.qmd
+            - href: bayes_5_cases_reflexoes.qmd
+            - href: bayes_6_conclusoes.qmd
+            - href: bayes_7_bibliografia.qmd
+
         - section: "Inferências causal"
           contents:
             - href: escadaria.qmd
