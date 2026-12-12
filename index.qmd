@@ -1,56 +1,8 @@
 ---
-title: O Compêndio de Ideias do Prof. Arnaldo
-listing:
-  id: notas
-  contents: notas/*/index.qmd
-  type: default
-  fields: [title, description]
-  sort: "order asc"
+title: Notas de Aula - Estatística
+
 ---
 
-Pesquisa Operacional, Analytics e IA na prática.
+Seja bem vindo!
 
-O meu nome é Arnaldo Gunzi. Atualmente, estou como Senior Staff Data Scientist na Stone e professor de Estatística, Cálculo e Otimização na XP Educação. Em mais de 200 projetos, trabalhei com equipes da Visagio, Klabin, Mercado Livre e Stone em problemas de logística, produção e cadeia de abastecimento.
-
-![Arnaldo Gunzi](images/arnaldo_pomi.jpg)
-
-## Notas de aula {#notas-de-aula}
-
-::: {#notas}
-:::
-
-## Blog {#blog}
-
-[Ideias Esquecidas](https://ideiasesquecidas.com/) reúne textos sobre matemática aplicada, tecnologia e estratégia, com uma pitada de filosofia.
-
-Blog no Medium: <https://arnaldogunzi.medium.com>
-
-## Newsletter {#newsletter}
-
-Na newsletter [Reflexões Analíticas](https://arnaldogunzi.substack.com), escrevo sobre dados, modelos e decisões de negócio.
-
-## Laboratório de Matemática {#laboratório-de-matemática}
-
-Alguns experimentos em <https://asgunzi.neocities.org/#top>
-
-## E-Books {#e-books}
-
-[As 36 Estratégias Secretas dos chineses antigos](https://asgunzi.github.io/36_estrategias_secretas/)
-
-[O Quadro do Inferno](https://asgunzi.github.io/hell_screen/)
-
-## Redes Sociais {#redes-sociais}
-
-Projetos no Github: <https://github.com/asgunzi>
-
-LinkedIn: <https://www.linkedin.com/in/arnaldogunzi/>
-
-## Jogos ilustrativos {#jogos-ilustrativos}
-
-[Jogo do Caixeiro viajante](https://asgunzi.github.io/Jogo_TSP/)
-
-[Jogo do Trim](https://asgunzi.neocities.org/ArteMatematica/JogoTrim)
-
-[Jogo do Matching Problem](https://asgunzi.github.io/jogo_matching/)
-
-No primeiro jogo, experimente mudar a ordem das visitas e veja o efeito na distância total. No segundo, tente encaixar os pedidos para aproveitar melhor a largura do papel.
+Notas de aula sobre Estatística.

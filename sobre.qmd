@@ -1,92 +1,20 @@
 ---
-pagetitle: Arnaldo Gunzi | Pesquisa Operacional e Analytics
+title: Sobre
 ---
 
-# Arnaldo Satoru Gunzi {#arnaldo-satoru-gunzi .unnumbered}
 
-Senior Staff Data Scientist na Stone e professor na XP Educação.
+Arnaldo Gunzi
 
-Meu trabalho começa com uma decisão que a operação precisa tomar. Como distribuir o trabalho entre técnicos? Que sequência de produção reduz as perdas de papel? O que acontece com o abastecimento se uma parte da cadeia parar? Uso Pesquisa Operacional, estatística e machine learning para formular essas perguntas, testar alternativas e colocar os modelos para funcionar.
 
-![Arnaldo Satoru Gunzi](images/arnaldo_gunzi_2026.jpeg){.img-fluid}
+![](./images/arnaldo_pomi.jpg)
 
-## Da indústria à logística de e-commerce
+Minha missão: traduzir Matemática Avançada + Dados + Conhecimento do Negócio em valor real por meio de Pesquisa Operacional, IA e Analytics. Multiplicar o conhecimento através de aulas e posts.
 
-Ao longo de mais de 200 projetos, trabalhei com equipes de operação, engenharia e tecnologia na Visagio, Klabin, Mercado Livre e Stone.
+Tenho vasta experiência prática, com 200+ projetos executados: modelos de planejamento florestal, trim de máquina de papel, logística florestal, gêmeo digital da cadeia de abastecimento, forecast de preços e demanda, gestão de estoques, entre outros.
 
--   **Stone.** Aplico Pesquisa Operacional e estatística à logística, com projetos de alocação de técnicos, roteirização, rastreamento de veículos e precificação de entregas.
--   **Mercado Livre.** Trabalhei em Shipping & Optimization, com previsão de tempo de entrega e estudos de roteirização, empacotamento e alocação de transportadores.
--   **Klabin.** Em mais de 13 anos na empresa, liderei equipes técnicas e trabalhei em planejamento florestal, calendário de produção, corte de bobinas, estoques e simulação de riscos da cadeia de abastecimento. Também ajudei a desenvolver a Trilha Analytics, finalista do Think Work Flash Innovations 2023. [Retrospectiva dos projetos na Klabin](https://pt.linkedin.com/posts/arnaldogunzi_adeus-klabin-diz-a-lenda-que-s%C3%B3-sa%C3%ADmos-activity-7305192020942192640-1svo).
--   **Visagio.** Trabalhei com consultoria em Pesquisa Operacional, otimização e simulação de eventos discretos.
+Atuo atacando os problemas mais difíceis das empresas, em termos de otimização, machine learning, IA e pesquisa operacional para logística e supply chain. Minha especialidade é transformar matemática em resultados de negócio.
 
-## Ensino e divulgação
 
-Na XP Educação, ensino Estatística, Cálculo e Otimização para Data Science. Também compartilho casos de aplicação em aulas e seminários, como a [aula sobre Pesquisa Operacional no Insper](https://ideiasesquecidas.com/2026/08/25/pesquisa-operacional-na-pratica/) e o [seminário da Poli-USP sobre aplicações do calendário do futebol à logística de e-commerce](https://ppgep.poli.usp.br/conteudo/seminarios-em-pesquisa-operacional-tem-sua-quadragesima-primeira-edicao-em-outubro/).
+No [Compendium](https://asgunzi.github.io/Compendium/), reúno notas de aula e materiais sobre Pesquisa Operacional, Analytics e IA.
 
-Sou engenheiro de Infraestrutura Aeronáutica pelo ITA, mestre em Engenharia Elétrica na área de Eletrônica pela UFRJ e tenho MBA em Gerência de Projetos pela FGV. Também sou IBM Qiskit Advocate e divulgo aplicações de computação quântica.
 
-Escrevo no [Ideias Esquecidas](https://ideiasesquecidas.com/) e na newsletter [Reflexões Analíticas](https://arnaldogunzi.substack.com/). Meus projetos abertos estão no [GitHub](https://github.com/asgunzi), e minha trajetória profissional está no [LinkedIn](https://www.linkedin.com/in/arnaldogunzi/).
-
-## Links e referências {#links-e-referencias}
-
-Publicações, aulas, projetos e perfis reunidos na [página Sobre do Ideias Esquecidas](https://ideiasesquecidas.com/sobre/).
-
-### Sites, perfis e comunidades
-
--   [Compendium](https://asgunzi.github.io/Compendium)
--   [Reflexões Analíticas no Substack](https://arnaldogunzi.substack.com/)
--   [Blog Ideias Esquecidas](https://ideiasesquecidas.com)
--   [Ferramentas Excel VBA](https://ferramentasexcelvba.wordpress.com/)
--   [Laboratório de Matemática Visual](https://asgunzi.neocities.org/)
--   [Blog sobre Computação Quântica](https://informacaoquantica.wordpress.com/)
--   [O consultor samurai e a história de Ninomiya Kinjiro](https://ideiasesquecidas.com/2014/08/24/o-consultor-samurai/)
--   [Artigos no Medium](https://arnaldogunzi.medium.com/)
--   [Projetos no GitHub](https://github.com/asgunzi)
--   [Perfil no X (Twitter)](https://twitter.com/asgunzi)
--   [Página pessoal no FlowPage](https://www.flowcode.com/page/arnaldogunzi)
--   [Perfil na Alura](https://cursos.alura.com.br/user/asgunzi)
--   [Perfil no Administradores](https://administradores.com.br/u/asgunzi3236)
-
-### Formação e reconhecimentos
-
--   [Certificado MIT xPRO em computação quântica](https://xpro.mit.edu/certificate/2fd8ba87-67b4-4476-8fbd-18c961d56b9c/)
--   [Certificado MIT xPRO em algoritmos quânticos](https://xpro.mit.edu/certificate/144d35d3-72b7-4de9-b8ea-020e3bb6e564/)
--   [Premiados da Olimpíada Brasileira de Matemática de 1997](https://www.obm.org.br/premiados-obm-1997)
--   [Prêmio Prof. Lacaz Netto do ITA](http://www.ita.br/grad/mencoes/laurea/lacaz)
--   [Currículo Lattes](http://lattes.cnpq.br/2516031739692006)
--   [Credencial IBM Qiskit Advocate](https://www.credly.com/badges/ce57364a-a578-409c-a229-1733fcf84664)
-
-### Pesquisa, publicações e projetos
-
--   [Dissertação de mestrado na UFRJ](http://www.pee.ufrj.br/index.php/pt/producao-academica/dissertacoes-de-mestrado/2008-1/2008030702-2008030702/file)
--   [Artigo sobre planejamento florestal no IPEF (PDF)](https://www.ipef.br/publicacoes/ctecnica/nr216.pdf)
--   [Software de planejamento de estradas florestais na revista O Papel](http://revistaopapel.org.br/publicacoes.php?id=3735)
--   [Planejamento de estradas florestais na Klabin, no Portal Celulose](https://portalcelulose.com.br/klabin-consolida-ferramenta-que-auxilia-no-planejamento-de-estradas-florestais/)
--   [Trabalhos no SIMPOS 2022](https://proceedings.science/simpos-2022/autores/arnaldo-satoru-gunzi)
--   [Planejamento florestal no blog da Klabin](https://blog.klabin.com.br/-/planejamento-florestal)
--   [Manufatura aditiva no blog da Klabin](https://blog.klabin.com.br/-/manufatura-aditiva)
--   [Artigo sobre algoritmo quântico aplicado ao planejamento florestal](https://periodicos.utfpr.edu.br/rbfta/issue/view/780)
--   [Corte de estoque na indústria de papel, nos anais do SBPO 2024](https://proceedings.science/sbpo-2024/trabalhos/corte-de-estoque-com-restricoes-de-perdas-maximas-um-caso-aplicado-na-industria?lang=pt-br)
--   [Pôster do SBPO 2024 (PDF)](https://ideiasesquecidas.com/wp-content/uploads/2026/05/poster_sbpo2024.pdf)
-
-### Aulas, palestras e entrevistas
-
--   [Otimização, florestas e plantio no podcast Hipsters Ponto Tech](https://www.hipsters.tech/otimizacao-florestas-e-plantio-hipsters-ponto-tech-330)
--   [Indústria 4.0 na colheita (vídeo 1)](https://www.youtube.com/watch?v=R7z0J_5XHjM)
--   [Indústria 4.0 na colheita (vídeo 2)](https://www.youtube.com/watch?v=Ya56mC315Ew&t=2s)
--   [Computação quântica no Inova Klabin](https://www.youtube.com/watch?v=aLeHkwuhNMs)
--   [Digital Minds, episódio Inovação em Escala](https://player.vimeo.com/video/652971928?dnt=1&app_id=122963)
--   [Álgebra linear na XP Educação](https://www.youtube.com/watch?v=MlqTfxBDB8E)
--   [Inteligência artificial na XP Educação](https://www.youtube.com/watch?v=cWIhF9SBYg0)
--   [Podcast do AI Summit 2024](https://www.youtube.com/watch?v=hc-BY7a-qnY)
--   [Relato do painel sobre computação quântica no AI Summit 2024](https://ideiasesquecidas.com/2024/09/03/ai-summit-quantum/)
--   [Webinar de computação quântica da Web3Dev](https://www.youtube.com/watch?v=4Uj2YsotiOs)
--   [Tech Nights da IBM sobre computação quântica](https://www.sympla.com.br/evento/tech-nights-8-quantum-computing/2076487?referrer=www.google.com)
--   [Seminário de Pesquisa Operacional na Poli-USP](https://pro.poli.usp.br/seminarios-em-pesquisa-operacional-tem-sua-quadragesima-primeira-edicao-em-outubro/)
-
-### Imagens e materiais de divulgação
-
--   [Ilustração Nipo Fury](https://ideiasesquecidas.com/wp-content/uploads/2026/06/nipo_fury.jpeg)
--   [Imagem do artigo sobre manufatura aditiva](https://ideiasesquecidas.com/wp-content/uploads/2024/10/manufatura-aditiva-1.png)
--   [Material de divulgação do Tech Nights](https://ideiasesquecidas.com/wp-content/uploads/2026/11/tech_nights_arnaldo_gunzi.png)
--   [Material de divulgação do seminário da Poli-USP](https://ideiasesquecidas.com/wp-content/uploads/2026/11/arnaldo_poli.png)

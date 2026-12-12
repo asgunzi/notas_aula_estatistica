@@ -1,20 +1,31 @@
 project:
   type: website
-  output-dir: _site
+  output-dir: docs
   lib-dir: quarto-libs
   resources:
     - images/
 
 website:
-  title: Compendium
+  title: Notas de Aula Estatística
   favicon: images/pena-infinito-favicon-final.ico
+  sidebar:
+    style: "floating"
+    background: "#112240"
+    foreground: "#e8f0fe"
+    contents:
+        - href: index.qmd
+          text: Home
+        - section: "Inferências causal"
+          contents:
+            - href: escadaria.qmd
+            - href: estruturas_causais.qmd
+
+
   navbar:
     background: dark
     left:
       - href: index.qmd
         text: Início
-      - href: index.qmd#notas-de-aula
-        text: Notas de aula
       - href: sobre.qmd
         text: Sobre
 
@@ -25,4 +36,3 @@ format:
     css: styles.css
     toc: true
     smooth-scroll: true
-    include-after-body: links-nova-aba.html

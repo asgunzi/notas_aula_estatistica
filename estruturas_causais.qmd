@@ -1,0 +1,90 @@
+
+## As relações causais de Pearl
+
+Há um ramo do conhecimento bastante interessante, porém não muito popular, que é o de Inferência Causal. Neste post queria ressaltar três relações causais, baseadas nas ideias do pesquisador Judea Pearl.
+
+Vamos começar com o conceito de DAG (grafos acíclicos direcionados). Pearl utiliza DAGs para representar relações causais. São grafos, "direcionados" para indicar uma direção (A causa B) e "acíclicos" indicando que não podem haver relações cíclicas (para simplificar o problema, porque o mundo real é muito, muito cíclico).
+
+
+![](./images/dag_0.png)
+
+(Nota: há DAGs também na ferramenta Airflow. Também são grafos acíclicos direcionados, porém servem para orquestrar execuções, não para tentar entender relações causais. A finalidade é totalmente outra)
+
+Vamos investigar três estruturas de grafos que ajudam a entender relações causais: Chain (cadeia), Fork (bifurcação) e Collider (colisor).
+
+Essas três estruturas são importantes porque determinam como a informação flui em uma rede causal.
+
+### 1.  Chain (Cadeia)
+
+A → B → C
+
+![](./images/dag_cadeia.png)
+
+
+Exemplo: - A: Horas de estudo - B: Conhecimento adquirido - C: Nota na prova
+
+As horas de estudo aumentam o conhecimento, que influencia a nota.
+
+Interpretação: B é um intermediário entre A e C. - A influencia B; B influencia C - Existe um caminho causal de A até C
+
+Se controlarmos B, bloqueamos o caminho entre A e C. É o "blocking".
+
+"Bloquear B" significa controlar estatisticamente B. Por exemplo, analisar onde o nível de conhecimento em B é igual para duas pessoas. O primeiro estudou 5 horas, o segundo estudou 10 horas para uma prova, e ambos tem nível de conhecimento 8.
+
+### 2.  Fork (Bifurcação)
+
+A ← B → C
+
+![](./images/dag_fork.png)
+
+Exemplo: - A: Consumo de sorvete - B: Temperatura - C: Número de afogamentos
+
+Temperaturas mais altas aumentam tanto o consumo de sorvete quanto a frequência de pessoas nadando, o que pode aumentar os afogamentos.
+
+Interpretação: B é uma causa comum de A e C.
+
+Isso pode gerar uma correlação entre A e C, mesmo sem existir uma relação causal direta entre elas.
+
+No caso do Fork, controlar B significa comparar A e C mantendo constante a causa comum B. Ou seja, comparar consumo de sorvete e afogamentos para a mesma faixa de temperaturas. Controlando B, bloqueamos esse caminho.
+
+Esse fenômeno está relacionado ao conceito de confounding (confundimento).
+
+Outro exemplo é o caso famoso dos países com mais Prêmios Nobel serem os que mais consomem chocolate. Chocolate causa Nobel? Ou Nobel causa chocolate? Nenhuma das duas, há um fator anterior que explica ambos: quanto mais desenvolvido um país, maior a chance de tanto ter boas universidade quanto consumir mais chocolate.
+
+![](./images/chocolate_nobel.png)
+
+### 3.  Collider (Colisor) A → B ← C
+
+Exemplo: - A: Ter talento teatral - C: Ser bonito - B: Ser um ator
+
+![](./images/dag_collider.png)
+
+Tanto ter talento teatral quanto ser bonito aumentam as chances da pessoa ser um ator.
+
+Interpretação: B é uma consequência comum de A e C.
+
+Aqui acontece algo surpreendente: - Sem controlar B, A e C podem ser independentes - Ao controlar B, podemos criar uma associação entre A e C
+
+Imagine que você sabe que duas pessoas são atores famosos. Se uma delas tem pouca beleza física, pode ser mais provável que tenha talento real. Já um Giannechini pode se dar ao luxo de não interpretar tão bem. Quem liga se a Sidney Sweeney tem talento teatral?
+
+![](./images/sydney.jpeg)
+
+(Nessa apelei, desculpem)
+
+### Conclusões e Observações
+
+A DAG não é apenas um desenho dos dados. É uma hipótese sobre a estrutura causal do problema. Pode ser que haja outros fatores explicativos não mapeados.
+
+Criar uma DAG é ao mesmo tempo uma força e uma fraqueza desta abordagem.
+
+Em estatística tradicional, podemos simplesmente calcular a correlação de tudo para tudo e utilizar isto para tentar criar um modelo, digamos uma regressão múltipla.
+
+Na inferência causal proposta, temos que primeiro nos forçar a tentar entender e modelar as relações, via DAGs e as estruturas acima, para depois testar a validade dela. Dá mais trabalho, pode ser que tenhamos que refazer as DAGs, porém o poder explicativo pode ser muito maior.
+
+A sua DAG pode estar errada. Digamos, trabalho -\> acumulo dinheiro -\> fico rico, é uma DAG que pode fazer sentido, mas não é bem assim que as coisas funcionam. Devo saber aplicar. Devo ganhar um valor suficiente para cobrir os gastos. Devo viver num país que não vai confiscar tudo o que ganhei, e assim sucessivamente.
+
+Outra forma de ver, é que todos nós temos uma DAG na cabeça. Não fazemos correlações de dados em nosso cérebro, e sim estabelecemos elos causais, certos ou não. Se o vizinho foi mal educado comigo, estabeleço uma relação vizinho -\> mal educado. Não faço uma tabela de dados na minha cabeça para calcular correlações.
+
+De qualquer forma, é uma abordagem interessante e que pode ser bastante poderosa.
+
+Sugestão de leitura: The Book of Why, de Judea Pearl.
