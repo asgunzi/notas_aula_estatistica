@@ -29,6 +29,7 @@ website:
           contents:
             - href: escadaria.qmd
             - href: estruturas_causais.qmd
+            - href: causal_criticas.qmd
 
 
   navbar:

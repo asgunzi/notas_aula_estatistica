@@ -1,0 +1,33 @@
+
+## Críticas à Inferência Causal
+
+A área de inferência causal é bastante interessante e pode gerar diversos insights importantes, mas também tem os seus problemas, como qualquer disciplina do conhecimento. Listo abaixo algumas.
+
+
+### Pouca praticidade
+
+É extremamente mais fácil aplicar métodos tradicionais de estatística à uma base de dados. Ou simplesmente jogar todos os dados num modelo de machine learning e ver o que acontece, ao invés de propor uma DAG e investigar relações causais de cada elozinho do seu grafo.
+
+O ideal é realmente entender a fundo o que acontece dentro de uma modelagem, mas, do ponto de vista prático, se eu não entendo e o modelo funcionar assim mesmo, é assim que será. Não sei bem como funciona tudo quanto é componente de um carro, mas sei dirigir como usuário.
+
+Além disso, mesmo se a DAG e todos os outros procedimentos forem seguidos, pode ser que estejam faltando variáveis, ou simplesmente a aleatoridade do mundo "fure" a previsão realizada...
+
+
+### Elevado grau de dificuldade
+
+É mais difícil aplicar os conceitos de inferência causal do que métodos já tradicionais. Além disso, são métodos menos conhecidos, o que necessita de um esforço maior de comunicação para explicar o que é e para que serve. Já em disciplinas mais estabelecidas, a base de conhecimento tem uma amplitude muito maior, o que facilita o entendimento comum.
+
+
+
+### Hipóteses
+
+A inferência causal exige hipóteses que nem sempre podem ser verificadas pelos próprios dados. Algo pode ter relação causal real, mas não ser capturado por dados imediatos.
+
+
+### Falta de cases práticos
+
+Diante dos casos acima, há poucos casos práticos documentados e relatados, em relação à métodos outros (como machine learning). Mesmo dentre os relatos que dizem utilizar inferência causal, poucos são os que realmente abrem o que foi utilizado. É uma consequência das dificuldades relatadas acima, da falta de praticidade e grau de dificuldade.
+
+### Conclusão
+
+Com vista a todo o exposto, a inferência causal pode ser uma ferramenta bastante útil para modelar as relações de causa e efeito no mundo. Dificuldades como as expostas acima devem ser levadas em conta, na hora de optar por esta técnica em trabalhos do mundo real.
