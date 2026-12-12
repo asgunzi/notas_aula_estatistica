@@ -265,7 +265,7 @@ Exercício: A moeda com duas caras
 Eu tenho três moedas. A primeira tem cara dos dois lados, a segunda tem cara num lado e coroa do outro, e a terceira tem coroa dos dois lados.
 
 
-![](images/image03.jpg)
+![](images/image03.png)
 
 Figura  Cara ou coroa
 
@@ -317,7 +317,7 @@ Exercício: O Puzzle das Areias coloridas
 Estive a passear numa das belas praias do Nordeste brasileiro, onde pensei num puzzle.
 
 
-![](images/image21.jpg)
+![](images/image21.png)
 
 Figura  Praia linda
 
@@ -374,7 +374,7 @@ Com 50 termos, a soma resulta em:
 c) Há uma bela prova visual desta soma, reproduzida abaixo.
 
 
-![](images/image88.jpg)
+![](images/image88.png)
 
 Figura  - Prova visual da soma 1/2 + 1/4 + ... =1
 
@@ -500,5 +500,9 @@ Pergunta:
 
 Usando o teorema de Bayes, calcule a probabilidade de que o sistema atacado estivesse utilizando o Serviço C, dado que ele foi atacado, ou seja,
 
+![](./images/equacao_prob_1.png)
+
 Colocando os fatores na equação:
+
+![](./images/equacao_prob_2.png)
 

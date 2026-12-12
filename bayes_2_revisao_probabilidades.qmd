@@ -202,7 +202,7 @@ Apostar somente quando tiver uma vantagem (edge)
 Mensurar o tamanho da aposta
 
 
-![](images/image38.jpg)
+![](images/image38.png)
 
 Figura  - Três lições de Ed Thorp
 

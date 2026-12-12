@@ -129,7 +129,7 @@ Case: Quem escreveu os Federalist Papers?
 Os Federalist Papers são uma coleção artigos escritos por volta de 1788 para promover a ratificação da Constituição dos Estados Unidos. Embora a maioria dos artigos tenha sido atribuída claramente a Alexander Hamilton ou James Madison, a autoria de alguns artigos permaneceu incerta.
 
 
-![](images/image84.jpg)
+![](images/image84.png)
 
 Figura  Papers Federalistas
 
@@ -188,7 +188,7 @@ Qual a probabilidade do Calleri fazer gol?
 O atacante Jonatan Calleri, do São Paulo F. C., está, no momento da escrita deste texto, sendo contestado por estar há 4 jogos sem fazer gols.
 
 
-![](images/image14.jpg)
+![](images/image14.png)
 
 Figura  Jonatan Calleri
 
@@ -219,7 +219,7 @@ Assim:
 Ou seja, a cada jogo que passa em branco, aumenta o posterior de jejum futuro.
 
 
-![](images/image31.jpg)
+![](images/image31.png)
 
 Figura  O grande jogador após um jejum de gols
 
@@ -242,7 +242,7 @@ Note que a pessoa é a mesma. No caso de uma empresa, essa soma de capacidades �
 Nicolau Maquiavel chamou de Virtú o somatório das nossas habilidades, e de Fortuna a a parte da sorte, do destino. Maquiavel comenta que o Príncipe deve ter ambos, Virtú e Fortuna.
 
 
-![](images/image40.jpg)
+![](images/image40.png)
 
 Figura  Virtu e Fortuna em Maquiavel
 
@@ -511,7 +511,7 @@ Além disso, não há a resposta correta no final do livro. Na vida real, talvez
 O grande pensador austríaco Peter Drucker dizia que é como se estivéssemos dançando ao redor da Fogueira da Verdade, eternamente girando em torno dela, sem saber exatamente como ela é. Não há tempo para aprender toda a verdade. Devemos entregar resultados hoje, com o que temos.
 
 
-![](images/image15.jpg)
+![](images/image15.png)
 
 Figura  Dançando ao redor da fogueira da Verdade
 
@@ -534,7 +534,7 @@ Subjetividade dos Priors: Uma das críticas mais comuns é a subjetividade na es
 Um prior incorreto levará a conclusões incorretas. É o típico “Garbage in, Garbage out”.
 
 
-![](images/image36.gif)
+![](images/image36.png)
 
 Figura 49 Garbage In Garbage Out
 

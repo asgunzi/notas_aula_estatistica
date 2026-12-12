@@ -5,42 +5,42 @@ Sobre Madison x Hamilton
 https://priceonomics.com/how-statistics-solved-a-175-year-old-mystery-about/
 
 
-![](images/image81.jpg)
+![](images/image81.png)
 
 A teoria que não morreria: como a lei de Bayes decifrou o código enigma, perseguiu submarinos russos e emergiu triunfante de dois séculos de controvérsias
 
 
-![](images/image08.jpg)
+![](images/image08.png)
 
 The Doomsday Calculation: How an Equation That Predicts the Future Is Transforming Everything We Know about Life and the Universe - William Poundstone
 
 
-![](images/image24.jpg)
+![](images/image24.png)
 
 O Sinal e o Ruído, por Nate Silver
 
 
-![](images/image39.jpg)
+![](images/image39.png)
 
 Iludidos pelo acaso: A influência da sorte nos mercados e na vida, por Nassim Nicholas Taleb
 
 
-![](images/image60.jpg)
+![](images/image60.png)
 
 Estatística: O que é, para que serve, como funciona, por Charles Wheelan
 
 
-![](images/image76.jpg)
+![](images/image76.png)
 
 A arte da estatística: Como aprender a partir de dados, por David Spiegelhalter
 
 
-![](images/image01.jpg)
+![](images/image01.png)
 
 Everything Is Predictable: How Bayes' Remarkable Theorem Explains the World, por Tom Chivers
 
 
-![](images/image25.jpg)
+![](images/image25.png)
 
 Think Bayes: Bayesian Statistics in Python, por Allen B. Downey
 

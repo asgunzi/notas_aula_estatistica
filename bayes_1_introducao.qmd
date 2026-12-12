@@ -39,7 +39,7 @@ Se ao invés de uma Ferrari, fosse um Gol 1.0, provavelmente a chance seria maio
 Se fosse uma supermodelo extremamente badalada a perguntar, e o dono da Ferrari fosse um homem solteiro, aí a chance de “sim” seria extremamente alta.
 
 
-![](images/image86.jpg)
+![](images/image86.png)
 
 Figura  A probabilidade da Gal Gadot é diferente da minha
 
@@ -60,7 +60,7 @@ A estatística tradicional, pelo rigor formal e pela distância para com a reali
 Breve História do Método Bayesiano
 
 
-![](images/image10.gif)
+![](images/image10.png)
 
 Figura 3 - Thomas Bayes
 
@@ -69,9 +69,9 @@ O método bayesiano tem suas raízes no trabalho do reverendo Thomas Bayes, um m
 Pierre-Simon Laplace:
 
 
-![](images/image27.jpg)
+![](images/image27.png)
 
-Figura 4 PIerre Simon Laplace
+Figura 4 Pierre Simon Laplace
 
 No final do século XVIII e início do XIX, o matemático francês Pierre-Simon Laplace expandiu significativamente o trabalho de Bayes. Laplace aplicou o teorema de Bayes a uma ampla gama de problemas científicos e desenvolveu a formulação matemática que conhecemos hoje.
 
