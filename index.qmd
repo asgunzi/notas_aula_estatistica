@@ -5,4 +5,11 @@ title: Notas de Aula - Estatística
 
 Seja bem vindo!
 
-Notas de aula sobre Estatística.
+Notas de aula sobre Estatística, este belo ramo do conhecimento humano.
+
+Tópicos:
+
+- Estatística Bayesiana
+- Inferência Causal
+
+Vou adicionando mais notas ao longo do tempo, fique ligado!
